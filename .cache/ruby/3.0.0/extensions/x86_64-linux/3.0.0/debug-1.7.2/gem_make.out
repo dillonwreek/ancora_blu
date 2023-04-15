@@ -1,0 +1,16 @@
+current directory: /home/vessel/enviroment/ancora_blu/.cache/ruby/3.0.0/gems/debug-1.7.2/ext/debug
+/usr/bin/ruby3.0 -I /usr/lib/ruby/vendor_ruby -r ./siteconf20230415-7502-y6ro8.rb extconf.rb
+creating Makefile
+
+current directory: /home/vessel/enviroment/ancora_blu/.cache/ruby/3.0.0/gems/debug-1.7.2/ext/debug
+make DESTDIR\= clean
+
+current directory: /home/vessel/enviroment/ancora_blu/.cache/ruby/3.0.0/gems/debug-1.7.2/ext/debug
+make DESTDIR\=
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.so
+
+current directory: /home/vessel/enviroment/ancora_blu/.cache/ruby/3.0.0/gems/debug-1.7.2/ext/debug
+make DESTDIR\= install
+/usr/bin/install -c -m 0755 debug.so ./.gem.20230415-7502-acecer/debug

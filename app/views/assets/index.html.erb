@@ -11,6 +11,7 @@
   </div>
   <%= f.submit %>
 <% end %>
+<button onclick="window.location.href='/playlist';">Go to Playlist</button>
 
 <style>
   table {
@@ -39,12 +40,12 @@
         <td>
           <ul>
             <% Asset.where(file_type: file_type).each do |asset| %>
-              <% if asset.file_type == 'songs' %>
-            <li><%= link_to asset.filename, stream_path(asset.filename,), target: '_blank', data: { turbolinks: false } %></li>
-              <% else %>
-                <li><%= asset.filename %></li>
-              <% end %>
-            <% end %>
+<% if asset.file_type == 'songs' || asset.file_type == 'movies' %>
+  <li><%= link_to asset.filename, stream_path(id: asset.id), target: '_blank', data: { turbolinks: false } %></li>
+<% else %>
+  <li><%= link_to asset.filename, download_path(id: asset.id), target: '_blank', data: { turbolinks: false } %></li>
+<% end %>
+<% end %>
           </ul>
         </td>
       <% end %>

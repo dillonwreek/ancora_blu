@@ -25,8 +25,16 @@ class AssetsController < ApplicationController
   end
 end
 def stream
-    send_file params[:filename], type: 'audio/mpeg', disposition: 'inline'
+@asset = Asset.find_by(id: params[:id])
+file_path = Rails.root.join('app', 'assets', 'media', "#{@asset.id}_#{@asset.filename}")
+send_file file_path, filename: @asset.filename, disposition: 'inline'
 end
+def download
+  @asset = Asset.find_by(id: params[:id])
+  file_path = Rails.root.join('app', 'assets', 'media', "#{@asset.id}_#{@asset.filename}")
+  send_file file_path, filename: @asset.filename, disposition: 'attachment'
+end
+
   
     private
   

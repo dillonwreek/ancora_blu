@@ -1,0 +1,11 @@
+<!-- app/views/pages/home.html.erb -->
+<h1>Welcome to the Jail</h1>
+
+<% if user_signed_in? %>
+  <%= link_to "View assets", asset_path %>
+  <%= form_for :logout, url: destroy_user_session_path, method: :delete do |f| %>
+  <%= f.submit "Logout" %>
+<% end %>
+<% else %>
+  <%= link_to "Sign in", new_user_session_path %>
+<% end %>

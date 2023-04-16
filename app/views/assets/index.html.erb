@@ -1,5 +1,9 @@
 <h1>Upload a File</h1>
-
+<% if user_signed_in? %>
+<%= form_for :logout, url: destroy_user_session_path, method: :delete do |f| %>
+  <%= f.submit "Logout" %>
+<% end %>
+<% end %>
 <%= form_for @asset, url: asset_path, method: :post, html: { multipart: true } do |f| %>
   <div>
     <%= f.label :file_type %>

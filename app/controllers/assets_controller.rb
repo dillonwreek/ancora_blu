@@ -1,4 +1,6 @@
 class AssetsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :require_allowed_email
     def index
         @asset = Asset.new
       @assets = Asset.all
@@ -50,5 +52,10 @@ end
     def asset_params
       params.require(:asset).permit(:file_type)
     end
+    def require_allowed_email
+      unless ["dillonwreek@gmail.com", "emanuela.lai1998@libero.it"].include?(current_user.email)
+        redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
+      end
+    end      
   end
   

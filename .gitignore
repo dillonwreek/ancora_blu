@@ -7,3 +7,4 @@
 
 #ignore medias so it doesnt blow up github storage
 /app/assets/media
+/tmp/cache/bootsnap

@@ -1,9 +1,10 @@
 Rails.application.routes.draw do
     devise_for :users
-    get '/asset', to: 'assets#index'
-    post '/asset', to: 'assets#create'
-    get 'asset/stream/:id', to: 'assets#stream', as: 'stream'
-    get 'asset/download/:id', to: 'assets#download', as: 'download'
+    resources :media, only: [:new, :create, :index]
+    get 'upload', to: 'media#index'
+    post 'media/create', to: 'media#create'
+    get '/media/:id/stream', to: 'media#stream', as: 'stream_medium'
+    get '/media/:id/download', to: 'media#download', as: 'download_medium'
     get '*path', to: 'errors#not_found', via: :all
     get '/', to: 'application#template'
 end

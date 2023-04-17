@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  size: 1
+  extension: MyString
+  file_type: MyString
+  description: MyText
+
+two:
+  name: MyString
+  size: 1
+  extension: MyString
+  file_type: MyString
+  description: MyText

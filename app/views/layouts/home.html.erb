@@ -2,7 +2,7 @@
 <h1>Welcome to the Jail</h1>
 
 <% if user_signed_in? %>
-  <%= link_to "View assets", asset_path %>
+  <%= button_to "View assets", upload_path, method: :get %>
   <%= form_for :logout, url: destroy_user_session_path, method: :delete do |f| %>
   <%= f.submit "Logout" %>
 <% end %>

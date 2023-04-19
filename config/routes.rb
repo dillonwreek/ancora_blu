@@ -7,6 +7,8 @@ Rails.application.routes.draw do
     get '/media/:id/download', to: 'media#download', as: 'download_medium'
     get '/media/:id/playmusic', to: 'media#playmusic', as: 'playmusic_medium'
     get '/media/:id/playmovie', to: 'media#playmovie', as: 'playmovie_medium'
+    get '/playlist', to: 'media#playlist'
+    get '/playall', to: 'media#playall', as: 'playall_medium'
     get '*path', to: 'errors#not_found', via: :all
     get '/', to: 'application#template'
 end

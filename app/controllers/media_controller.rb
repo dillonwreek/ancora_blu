@@ -34,7 +34,20 @@ class MediaController < ApplicationController
         @medium=Medium.find(params[:id])
         send_file @medium.file.path, type: "video/mp4", disposition: 'inline', x_sendfile: true
     end
+
+    def playlist
+        render 'playlist'
+    end
     
+    def playall
+        @media = Medium.where(file_type: 'song').shuffle
+        response.headers['Content-Type']= 'audio/mp3'
+        self.response_body = Enumerator.new do |yielder|
+            @media.each do |medium|
+                yielder << File.read(medium.file.path)
+            end
+        end
+    end
     
     #download a medium
     def download

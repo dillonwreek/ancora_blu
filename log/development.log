@@ -9357,3 +9357,2460 @@ Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
 Completed 200 OK in 15ms (ActiveRecord: 1.8ms | Allocations: 2057)
 
 
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:08:21 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 66ms (ActiveRecord: 5.2ms | Allocations: 14580)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 00:08:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 51.7ms | Allocations: 6722)
+  Rendered layout layouts/application.html.erb (Duration: 52.4ms | Allocations: 6811)
+Completed 500 Internal Server Error in 73ms (ActiveRecord: 0.9ms | Allocations: 9978)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `playlist_path' for #<ActionView::Base:0x00000000012750>
+Did you mean?  playmusic_medium_path):
+     7:         <%= f.file_field :file %>
+     8:         <%= f.submit "Upload" %>
+     9: <% end %>
+    10: <%= link_to "View Playlist", playlist_path, class: "btn btn-primary" %>
+    11: <table class="media-table">
+    12:     <thead>
+    13:         <tr>
+  
+app/views/media/index.html.erb:10
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 00:09:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 4.0ms | Allocations: 1305)
+  Rendered layout layouts/application.html.erb (Duration: 35.9ms | Allocations: 16699)
+Completed 200 OK in 79ms (Views: 39.3ms | ActiveRecord: 2.7ms | Allocations: 31455)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:09:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/views/media/playlist.html.erb:1
+  Rendered media/playlist.html.erb within layouts/application (Duration: 27.0ms | Allocations: 4495)
+  Rendered layout layouts/application.html.erb (Duration: 27.7ms | Allocations: 4566)
+Completed 500 Internal Server Error in 37ms (ActiveRecord: 0.8ms | Allocations: 6254)
+
+
+  
+ActionView::Template::Error (undefined method `title' for #<Medium id: 4, name: "tinnitus", size: 4897371, extension: "mp3", file_type: "song", description: nil, created_at: "2023-04-17 09:26:56.645026000 +0000", updated_at: "2023-04-17 09:26:56.645026000 +0000", file: "tinnitus.mp3">):
+    1:    <% media = Medium.all.shuffle %>
+    2:    <ul>
+    3:      <% media.each do |medium| %>
+    4:        <li><%= medium.title %></li>
+    5:      <% end %>
+    6:    </ul>
+  
+app/views/media/playlist.html.erb:4
+app/views/media/playlist.html.erb:3:in `each'
+app/views/media/playlist.html.erb:3
+app/controllers/media_controller.rb:39:in `playlist'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:09:20 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/views/media/playlist.html.erb:1
+  Rendered media/playlist.html.erb within layouts/application (Duration: 5.7ms | Allocations: 1025)
+  Rendered layout layouts/application.html.erb (Duration: 18.1ms | Allocations: 4021)
+Completed 200 OK in 33ms (Views: 23.9ms | ActiveRecord: 0.9ms | Allocations: 6287)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:14:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  
+SyntaxError (/home/vessel/enviroment/ancora_blu/app/controllers/media_controller.rb:70: syntax error, unexpected end-of-input, expecting `end'):
+  
+app/controllers/media_controller.rb:70: syntax error, unexpected end-of-input, expecting `end'
+app/controllers/media_controller.rb:70: syntax error, unexpected end-of-input, expecting `end'
+app/controllers/media_controller.rb:70: syntax error, unexpected end-of-input, expecting `end'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:14:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  
+SyntaxError (/home/vessel/enviroment/ancora_blu/app/controllers/media_controller.rb:71: syntax error, unexpected end-of-input, expecting `end'):
+  
+app/controllers/media_controller.rb:71: syntax error, unexpected end-of-input, expecting `end'
+app/controllers/media_controller.rb:71: syntax error, unexpected end-of-input, expecting `end'
+app/controllers/media_controller.rb:71: syntax error, unexpected end-of-input, expecting `end'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:14:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/views/media/playlist.html.erb:1
+  Rendered media/playlist.html.erb within layouts/application (Duration: 27.8ms | Allocations: 7577)
+  Rendered layout layouts/application.html.erb (Duration: 99.0ms | Allocations: 23075)
+Completed 200 OK in 138ms (Views: 103.6ms | ActiveRecord: 5.8ms | Allocations: 30763)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:15:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 5.9ms | Allocations: 2284)
+  Rendered layout layouts/application.html.erb (Duration: 6.5ms | Allocations: 2364)
+Completed 500 Internal Server Error in 35ms (ActiveRecord: 2.4ms | Allocations: 10037)
+
+
+  
+ActionView::Template::Error (No route matches {:action=>"playall", :controller=>"media"}):
+    1: <audio id="player" controls>
+    2:   <source src="<%= url_for(action: 'playall') %>" type="audio/mpeg">
+    3: </audio>
+  
+app/views/media/playlist.html.erb:2
+app/controllers/media_controller.rb:39:in `playlist'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:16:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/views/media/playlist.html.erb:1
+  Rendered media/playlist.html.erb within layouts/application (Duration: 55.0ms | Allocations: 14778)
+  Rendered layout layouts/application.html.erb (Duration: 103.7ms | Allocations: 30199)
+Completed 200 OK in 117ms (Views: 108.0ms | ActiveRecord: 2.0ms | Allocations: 32660)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:19:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.8ms | Allocations: 1564)
+  Rendered layout layouts/application.html.erb (Duration: 3.2ms | Allocations: 1644)
+Completed 500 Internal Server Error in 25ms (ActiveRecord: 1.5ms | Allocations: 9343)
+
+
+  
+ActionView::Template::Error (undefined method `each' for nil:NilClass):
+    1: <ul>
+    2:      <% @media.each do |medium| %>
+    3:        <li><%= medium.name %></li>
+    4:      <% end %>
+    5: </ul>
+  
+app/views/media/playlist.html.erb:2
+app/controllers/media_controller.rb:39:in `playlist'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:19:33 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 24.6ms | Allocations: 4647)
+  Rendered layout layouts/application.html.erb (Duration: 25.3ms | Allocations: 4727)
+Completed 500 Internal Server Error in 39ms (ActiveRecord: 0.3ms | Allocations: 7148)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `media' for #<ActionView::Base:0x000000000312b8>
+Did you mean?  media_url):
+    1: <ul>
+    2:      <% media.each do |medium| %>
+    3:        <li><%= medium.name %></li>
+    4:      <% end %>
+    5: </ul>
+  
+app/views/media/playlist.html.erb:2
+app/controllers/media_controller.rb:39:in `playlist'
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:19:57 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.1ms | Allocations: 863)
+  Rendered layout layouts/application.html.erb (Duration: 52.0ms | Allocations: 16284)
+Completed 200 OK in 67ms (Views: 58.4ms | ActiveRecord: 0.4ms | Allocations: 18745)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:19:57 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 46ms (ActiveRecord: 1.9ms | Allocations: 14426)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:20:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.3ms | Allocations: 264)
+  Rendered layout layouts/application.html.erb (Duration: 15.3ms | Allocations: 3257)
+Completed 200 OK in 30ms (Views: 22.0ms | ActiveRecord: 0.3ms | Allocations: 5633)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:20:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 2038)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:20:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 1.9ms | Allocations: 2181)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:24:58 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1862)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:27:20 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1867)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:28:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.8ms | Allocations: 1869)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:28:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.9ms | Allocations: 1230)
+  Rendered layout layouts/application.html.erb (Duration: 117.7ms | Allocations: 39379)
+Completed 200 OK in 205ms (Views: 129.7ms | ActiveRecord: 2.3ms | Allocations: 68919)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:28:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 70ms (ActiveRecord: 1.4ms | Allocations: 22519)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:28:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 2.0ms | Allocations: 2261)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:31:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1878)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:33:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.0ms | Allocations: 302)
+  Rendered layout layouts/application.html.erb (Duration: 17.9ms | Allocations: 3296)
+Completed 200 OK in 32ms (Views: 24.3ms | ActiveRecord: 0.4ms | Allocations: 5606)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:33:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 2042)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:33:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.8ms | Allocations: 1961)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:36:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.6ms | Allocations: 1265)
+  Rendered layout layouts/application.html.erb (Duration: 105.8ms | Allocations: 39266)
+Completed 200 OK in 181ms (Views: 114.2ms | ActiveRecord: 2.0ms | Allocations: 68800)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:36:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 76ms (ActiveRecord: 1.8ms | Allocations: 22511)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:36:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.4ms | Allocations: 2253)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 00:37:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 3.1ms | Allocations: 372)
+  Rendered layout layouts/application.html.erb (Duration: 13.3ms | Allocations: 2990)
+Completed 200 OK in 28ms (Views: 15.8ms | ActiveRecord: 0.9ms | Allocations: 5682)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:37:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (7.0ms)
+Completed 200 OK in 18ms (ActiveRecord: 0.6ms | Allocations: 3568)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:37:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1896)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 00:39:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.9ms | Allocations: 687)
+  Rendered layout layouts/application.html.erb (Duration: 47.0ms | Allocations: 15837)
+Completed 200 OK in 174ms (Views: 50.2ms | ActiveRecord: 3.7ms | Allocations: 30939)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:39:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 9)
+Sent data  (2.2ms)
+Completed 200 OK in 10ms (Views: 1.8ms | ActiveRecord: 0.4ms | Allocations: 2424)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:39:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+  Rendering text template
+  Rendered text template (Duration: 0.0ms | Allocations: 4)
+Sent data  (1.2ms)
+Completed 200 OK in 9ms (Views: 0.8ms | ActiveRecord: 0.4ms | Allocations: 2162)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:40:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 5)
+Sent data  (1.7ms)
+Completed 200 OK in 13ms (Views: 1.3ms | ActiveRecord: 0.5ms | Allocations: 1979)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 00:40:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.0ms | Allocations: 690)
+  Rendered layout layouts/application.html.erb (Duration: 45.7ms | Allocations: 15886)
+Completed 200 OK in 120ms (Views: 50.1ms | ActiveRecord: 4.8ms | Allocations: 30979)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 00:40:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 34.3ms | Allocations: 10127)
+  Rendered layout layouts/application.html.erb (Duration: 44.4ms | Allocations: 12738)
+Completed 200 OK in 59ms (Views: 46.0ms | ActiveRecord: 1.0ms | Allocations: 15298)
+
+
+Started GET "/media/3/stream" for 2.38.42.151 at 2023-04-20 00:40:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.6ms | Allocations: 84)
+  Rendered layout layouts/application.html.erb (Duration: 8.1ms | Allocations: 2547)
+Completed 200 OK in 21ms (Views: 12.1ms | ActiveRecord: 0.9ms | Allocations: 4657)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 00:40:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1895)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 00:40:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 10ms (ActiveRecord: 1.5ms | Allocations: 2099)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 00:40:25 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1819)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 00:40:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 76)
+  Rendered layout layouts/application.html.erb (Duration: 10.1ms | Allocations: 2538)
+Completed 200 OK in 21ms (Views: 11.9ms | ActiveRecord: 0.6ms | Allocations: 4443)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:40:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.3ms)
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1817)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:40:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (8.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.3ms)
+Completed 200 OK in 17ms (ActiveRecord: 8.7ms | Allocations: 1943)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 00:41:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.7ms | Allocations: 374)
+  Rendered layout layouts/application.html.erb (Duration: 14.7ms | Allocations: 3334)
+Completed 200 OK in 32ms (Views: 20.6ms | ActiveRecord: 0.7ms | Allocations: 6051)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:41:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 2024)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:41:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.5ms | Allocations: 1849)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 00:41:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 9.0ms | Allocations: 1885)
+  Rendered layout layouts/application.html.erb (Duration: 18.6ms | Allocations: 4340)
+Completed 200 OK in 32ms (Views: 20.3ms | ActiveRecord: 0.9ms | Allocations: 6614)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 00:41:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1817)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:41:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.2ms | Allocations: 237)
+  Rendered layout layouts/application.html.erb (Duration: 11.9ms | Allocations: 2708)
+Completed 200 OK in 21ms (Views: 14.1ms | ActiveRecord: 0.4ms | Allocations: 4227)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 1.1ms | Allocations: 1917)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:06 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (1.1ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 1.4ms | Allocations: 1918)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:41:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.4ms | Allocations: 2558)
+Completed 200 OK in 21ms (Views: 12.2ms | ActiveRecord: 1.3ms | Allocations: 4201)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1885)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:12 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.8ms | Allocations: 1935)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:41:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 9.3ms | Allocations: 2558)
+Completed 200 OK in 17ms (Views: 10.7ms | ActiveRecord: 0.3ms | Allocations: 4002)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:14 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1867)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:41:14 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1920)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:44:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.1ms | Allocations: 302)
+  Rendered layout layouts/application.html.erb (Duration: 13.5ms | Allocations: 3295)
+Completed 200 OK in 26ms (Views: 18.9ms | ActiveRecord: 0.3ms | Allocations: 5574)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 2046)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 0.8ms | Allocations: 1963)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:44:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.4ms | Allocations: 2558)
+Completed 200 OK in 19ms (Views: 12.2ms | ActiveRecord: 0.3ms | Allocations: 4033)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1859)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1909)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:44:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.5ms | Allocations: 2558)
+Completed 200 OK in 20ms (Views: 12.3ms | ActiveRecord: 0.3ms | Allocations: 3998)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.8ms | Allocations: 1875)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:44:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1924)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:48:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1861)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:49:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.4ms | Allocations: 302)
+  Rendered layout layouts/application.html.erb (Duration: 14.8ms | Allocations: 3295)
+Completed 200 OK in 29ms (Views: 20.8ms | ActiveRecord: 0.4ms | Allocations: 5566)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:49:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.9ms | Allocations: 2040)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:49:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1862)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:55:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 2.0ms | Allocations: 2085)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:55:42 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 67.3ms | Allocations: 19478)
+Completed 200 OK in 78ms (Views: 68.9ms | ActiveRecord: 1.3ms | Allocations: 21110)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:55:42 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1855)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:55:42 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.6ms | Allocations: 1940)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:56:21 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.0ms | Allocations: 1267)
+  Rendered layout layouts/application.html.erb (Duration: 115.0ms | Allocations: 45754)
+Completed 200 OK in 190ms (Views: 123.6ms | ActiveRecord: 2.2ms | Allocations: 75299)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:56:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 55ms (ActiveRecord: 1.5ms | Allocations: 22503)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:56:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.8ms | Allocations: 2241)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 00:56:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 10.6ms | Allocations: 2710)
+Completed 200 OK in 22ms (Views: 12.4ms | ActiveRecord: 1.5ms | Allocations: 4375)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:56:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.8ms | Allocations: 1865)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 00:56:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 6ms (ActiveRecord: 0.4ms | Allocations: 1879)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:00:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1875)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:00:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 50.8ms | Allocations: 16315)
+Completed 200 OK in 60ms (Views: 52.8ms | ActiveRecord: 0.3ms | Allocations: 17767)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:00:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.7ms | Allocations: 1857)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:00:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1906)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:01:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.9ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 46.4ms | Allocations: 17275)
+Completed 200 OK in 57ms (Views: 48.4ms | ActiveRecord: 0.4ms | Allocations: 18727)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1861)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1915)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:01:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 9.8ms | Allocations: 2559)
+Completed 200 OK in 18ms (Views: 11.6ms | ActiveRecord: 0.3ms | Allocations: 4003)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1873)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1875)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:01:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 9.3ms | Allocations: 2557)
+Completed 200 OK in 17ms (Views: 10.7ms | ActiveRecord: 0.3ms | Allocations: 4003)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1875)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:01:37 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1929)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-20 01:02:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 56.2ms | Allocations: 22476)
+  Rendered layout layouts/application.html.erb (Duration: 174.6ms | Allocations: 66926)
+Completed 200 OK in 194ms (Views: 184.6ms | ActiveRecord: 1.8ms | Allocations: 72867)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:02:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 10.3ms | Allocations: 2475)
+  Rendered layout layouts/application.html.erb (Duration: 20.3ms | Allocations: 5174)
+Completed 200 OK in 107ms (Views: 24.1ms | ActiveRecord: 1.7ms | Allocations: 31005)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:02:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.9ms | Allocations: 906)
+  Rendered layout layouts/application.html.erb (Duration: 14.5ms | Allocations: 3386)
+Completed 200 OK in 25ms (Views: 16.8ms | ActiveRecord: 0.3ms | Allocations: 5138)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.9ms | Allocations: 1954)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 9ms (ActiveRecord: 1.3ms | Allocations: 2153)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:02:33 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.8ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2559)
+Completed 200 OK in 20ms (Views: 11.7ms | ActiveRecord: 1.2ms | Allocations: 4167)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:33 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1857)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.4ms | Allocations: 1910)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:02:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.0ms | Allocations: 273)
+  Rendered layout layouts/application.html.erb (Duration: 13.3ms | Allocations: 3266)
+Completed 200 OK in 29ms (Views: 20.1ms | ActiveRecord: 0.5ms | Allocations: 5552)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 1.0ms | Allocations: 2032)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1901)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:02:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 10.8ms | Allocations: 2560)
+Completed 200 OK in 20ms (Views: 12.5ms | ActiveRecord: 0.3ms | Allocations: 4043)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 0.8ms | Allocations: 1871)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:02:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.6ms | Allocations: 1882)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:04:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 4.5ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 107.7ms | Allocations: 39157)
+Completed 200 OK in 211ms (Views: 124.4ms | ActiveRecord: 3.1ms | Allocations: 68697)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:04:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 58ms (ActiveRecord: 1.3ms | Allocations: 22511)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:04:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 15ms (ActiveRecord: 2.1ms | Allocations: 2249)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:04:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 2.9ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 110.7ms | Allocations: 38919)
+Completed 200 OK in 164ms (Views: 119.5ms | ActiveRecord: 1.5ms | Allocations: 68451)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:04:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 77ms (ActiveRecord: 1.5ms | Allocations: 22526)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:04:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 9ms (ActiveRecord: 1.4ms | Allocations: 2257)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:06:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 85.2ms | Allocations: 39465)
+Completed 200 OK in 143ms (Views: 95.4ms | ActiveRecord: 1.6ms | Allocations: 69011)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:06:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 60ms (ActiveRecord: 1.2ms | Allocations: 22506)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:06:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.4ms | Allocations: 2253)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:08:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.4ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 135.3ms | Allocations: 46924)
+Completed 200 OK in 221ms (Views: 144.7ms | ActiveRecord: 2.2ms | Allocations: 76456)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:08:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 63ms (ActiveRecord: 1.7ms | Allocations: 23126)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:08:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.3ms | Allocations: 2253)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:08:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 1.3ms | Allocations: 672)
+  Rendered layout layouts/application.html.erb (Duration: 26.8ms | Allocations: 15832)
+Completed 200 OK in 49ms (Views: 29.3ms | ActiveRecord: 2.1ms | Allocations: 23234)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:08:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (7.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 129ms (ActiveRecord: 9.4ms | Allocations: 8733)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:08:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 2.3ms | Allocations: 2216)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:09:46 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 5.1ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 201.1ms | Allocations: 46592)
+Completed 200 OK in 304ms (Views: 218.2ms | ActiveRecord: 2.8ms | Allocations: 76134)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:09:46 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 64ms (ActiveRecord: 2.0ms | Allocations: 23265)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:09:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.3ms | Allocations: 2241)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:09:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2629)
+Completed 200 OK in 21ms (Views: 11.9ms | ActiveRecord: 1.4ms | Allocations: 4292)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:09:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1853)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:09:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1965)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-20 01:10:03 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 11.0ms | Allocations: 1923)
+  Rendered layout layouts/application.html.erb (Duration: 21.4ms | Allocations: 4599)
+Completed 200 OK in 28ms (Views: 26.0ms | ActiveRecord: 0.3ms | Allocations: 5498)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:10:06 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 11.2ms | Allocations: 2364)
+  Rendered layout layouts/application.html.erb (Duration: 21.2ms | Allocations: 4963)
+Completed 200 OK in 35ms (Views: 23.0ms | ActiveRecord: 0.9ms | Allocations: 7326)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:10:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.7ms | Allocations: 361)
+  Rendered layout layouts/application.html.erb (Duration: 12.4ms | Allocations: 2825)
+Completed 200 OK in 28ms (Views: 15.0ms | ActiveRecord: 0.8ms | Allocations: 5685)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:10:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (6.7ms)
+Completed 200 OK in 19ms (ActiveRecord: 0.7ms | Allocations: 3595)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:10:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.8ms | Allocations: 1886)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:11:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2538)
+Completed 200 OK in 19ms (Views: 11.8ms | ActiveRecord: 0.3ms | Allocations: 3994)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:11:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.8ms | Allocations: 1862)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:11:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1901)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:11:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.6ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 98.2ms | Allocations: 39392)
+Completed 200 OK in 182ms (Views: 107.4ms | ActiveRecord: 3.0ms | Allocations: 68922)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:11:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 68ms (ActiveRecord: 1.4ms | Allocations: 22515)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:11:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 2.0ms | Allocations: 2262)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:11:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.9ms | Allocations: 372)
+  Rendered layout layouts/application.html.erb (Duration: 13.1ms | Allocations: 2990)
+Completed 200 OK in 30ms (Views: 15.6ms | ActiveRecord: 1.9ms | Allocations: 5832)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:11:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (11.8ms)
+Completed 200 OK in 25ms (ActiveRecord: 0.5ms | Allocations: 4031)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:11:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.7ms)
+Completed 200 OK in 14ms (ActiveRecord: 1.8ms | Allocations: 2051)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:12:00 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 11.3ms | Allocations: 2460)
+  Rendered layout layouts/application.html.erb (Duration: 21.2ms | Allocations: 5060)
+Completed 200 OK in 35ms (Views: 22.8ms | ActiveRecord: 0.9ms | Allocations: 7408)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:12:00 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.8ms | Allocations: 2069)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:12:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 77)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2550)
+Completed 200 OK in 20ms (Views: 12.0ms | ActiveRecord: 0.3ms | Allocations: 4028)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:12:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 151ms (ActiveRecord: 0.5ms | Allocations: 1877)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:12:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1871)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:14:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.8ms | Allocations: 1865)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:14:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1856)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:14:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 69.3ms | Allocations: 18633)
+Completed 200 OK in 79ms (Views: 70.9ms | ActiveRecord: 0.3ms | Allocations: 20091)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:14:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 6ms (ActiveRecord: 0.4ms | Allocations: 1873)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:14:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 9ms (ActiveRecord: 0.5ms | Allocations: 1923)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:15:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.5ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 135.6ms | Allocations: 45827)
+Completed 200 OK in 204ms (Views: 146.2ms | ActiveRecord: 1.6ms | Allocations: 75367)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:15:12 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 49ms (ActiveRecord: 1.3ms | Allocations: 22527)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:15:12 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 15ms (ActiveRecord: 2.1ms | Allocations: 2269)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:15:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.8ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 52.2ms | Allocations: 17083)
+Completed 200 OK in 62ms (Views: 54.2ms | ActiveRecord: 0.3ms | Allocations: 18589)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:15:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.9ms | Allocations: 2275)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:15:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 9ms (ActiveRecord: 0.5ms | Allocations: 1921)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:16:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 4.2ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 132.2ms | Allocations: 45722)
+Completed 200 OK in 218ms (Views: 143.6ms | ActiveRecord: 2.1ms | Allocations: 75259)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 30ms (ActiveRecord: 1.0ms | Allocations: 22513)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 1.8ms | Allocations: 2255)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:16:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.3ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 126.0ms | Allocations: 46518)
+Completed 200 OK in 200ms (Views: 134.4ms | ActiveRecord: 2.2ms | Allocations: 76052)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 40ms (ActiveRecord: 0.9ms | Allocations: 23216)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 9ms (ActiveRecord: 1.2ms | Allocations: 2228)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:16:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 43.8ms | Allocations: 15219)
+Completed 200 OK in 53ms (Views: 45.5ms | ActiveRecord: 0.3ms | Allocations: 16727)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1867)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:16:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1881)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:19:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 53.9ms | Allocations: 16878)
+Completed 200 OK in 64ms (Views: 55.6ms | ActiveRecord: 0.3ms | Allocations: 18345)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:19:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1855)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:19:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.4ms | Allocations: 1905)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:19:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (1.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 6.4ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 350.1ms | Allocations: 46669)
+Completed 200 OK in 505ms (Views: 374.8ms | ActiveRecord: 6.0ms | Allocations: 76203)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:19:42 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.9ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 113ms (ActiveRecord: 3.0ms | Allocations: 23795)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:19:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 1.8ms | Allocations: 2253)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:20:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.1ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 129.1ms | Allocations: 47241)
+Completed 200 OK in 204ms (Views: 140.2ms | ActiveRecord: 1.2ms | Allocations: 76773)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:20:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 50ms (ActiveRecord: 1.2ms | Allocations: 23145)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:20:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 1.6ms | Allocations: 2274)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:20:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 50.0ms | Allocations: 16381)
+Completed 200 OK in 59ms (Views: 51.8ms | ActiveRecord: 0.3ms | Allocations: 17890)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:20:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 0.7ms | Allocations: 2227)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:20:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1923)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:21:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.0ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 170.7ms | Allocations: 46897)
+Completed 200 OK in 244ms (Views: 180.2ms | ActiveRecord: 2.2ms | Allocations: 76423)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:21:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 67ms (ActiveRecord: 1.9ms | Allocations: 23592)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:21:14 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 13ms (ActiveRecord: 2.0ms | Allocations: 2243)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:21:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.8ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 54.0ms | Allocations: 16387)
+Completed 200 OK in 64ms (Views: 55.8ms | ActiveRecord: 0.3ms | Allocations: 17900)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:21:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1871)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:21:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1885)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:22:10 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.4ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 129.5ms | Allocations: 46045)
+Completed 200 OK in 218ms (Views: 140.5ms | ActiveRecord: 2.2ms | Allocations: 75597)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:22:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 51ms (ActiveRecord: 1.4ms | Allocations: 23306)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:22:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 2.0ms | Allocations: 2258)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:22:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.5ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 30.0ms | Allocations: 16402)
+Completed 200 OK in 36ms (Views: 31.2ms | ActiveRecord: 0.2ms | Allocations: 17913)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:22:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1865)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:22:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1927)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:23:10 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 56.2ms | Allocations: 16884)
+Completed 200 OK in 66ms (Views: 58.0ms | ActiveRecord: 0.4ms | Allocations: 18353)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:23:10 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1855)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:23:10 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1857)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:24:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 54.6ms | Allocations: 17331)
+Completed 200 OK in 64ms (Views: 56.3ms | ActiveRecord: 0.3ms | Allocations: 18780)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:24:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 7ms (ActiveRecord: 0.5ms | Allocations: 1863)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:24:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1865)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:26:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 7.3ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 218.7ms | Allocations: 47171)
+Completed 200 OK in 278ms (Views: 229.2ms | ActiveRecord: 1.6ms | Allocations: 76713)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:26:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 48ms (ActiveRecord: 1.2ms | Allocations: 23138)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:26:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 1.5ms | Allocations: 2281)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:28:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 51.4ms | Allocations: 17066)
+Completed 200 OK in 61ms (Views: 53.3ms | ActiveRecord: 0.3ms | Allocations: 18581)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:28:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 0.8ms | Allocations: 2239)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:28:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.6ms | Allocations: 1877)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:29:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.9ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 56.9ms | Allocations: 16813)
+Completed 200 OK in 67ms (Views: 59.2ms | ActiveRecord: 0.4ms | Allocations: 18261)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 12ms (ActiveRecord: 0.8ms | Allocations: 1913)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.5ms | Allocations: 1874)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:29:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.7ms | Allocations: 2557)
+Completed 200 OK in 21ms (Views: 12.3ms | ActiveRecord: 1.4ms | Allocations: 4161)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.8ms | Allocations: 1857)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1919)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:29:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 69)
+  Rendered layout layouts/application.html.erb (Duration: 10.6ms | Allocations: 2560)
+Completed 200 OK in 20ms (Views: 12.3ms | ActiveRecord: 0.3ms | Allocations: 4026)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1849)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 1.0ms | Allocations: 1857)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:29:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 3.8ms | Allocations: 1236)
+  Rendered layout layouts/application.html.erb (Duration: 124.2ms | Allocations: 46148)
+Completed 200 OK in 202ms (Views: 137.0ms | ActiveRecord: 1.7ms | Allocations: 75682)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 53ms (ActiveRecord: 1.6ms | Allocations: 22517)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:29:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 14ms (ActiveRecord: 2.0ms | Allocations: 2259)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:33:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.6ms | Allocations: 81)
+  Rendered layout layouts/application.html.erb (Duration: 39.7ms | Allocations: 15311)
+Completed 200 OK in 48ms (Views: 41.3ms | ActiveRecord: 0.3ms | Allocations: 16815)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 2206)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 8ms (ActiveRecord: 0.4ms | Allocations: 1921)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:33:38 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 33.6ms | Allocations: 10147)
+  Rendered layout layouts/application.html.erb (Duration: 44.0ms | Allocations: 12766)
+Completed 200 OK in 61ms (Views: 46.0ms | ActiveRecord: 2.0ms | Allocations: 15290)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:38 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.8ms | Allocations: 2090)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:33:39 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.3ms | Allocations: 361)
+  Rendered layout layouts/application.html.erb (Duration: 12.4ms | Allocations: 2843)
+Completed 200 OK in 30ms (Views: 15.3ms | ActiveRecord: 1.9ms | Allocations: 5710)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:33:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (7.7ms)
+Completed 200 OK in 19ms (ActiveRecord: 0.6ms | Allocations: 3565)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:33:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.6ms)
+Completed 200 OK in 17ms (ActiveRecord: 2.0ms | Allocations: 2034)
+
+
+Started GET "/playlist" for 2.38.42.151 at 2023-04-20 01:33:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playlist as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/playlist.html.erb within layouts/application
+  Rendered media/playlist.html.erb within layouts/application (Duration: 0.7ms | Allocations: 67)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2557)
+Completed 200 OK in 19ms (Views: 11.8ms | ActiveRecord: 0.3ms | Allocations: 3999)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 11ms (ActiveRecord: 0.7ms | Allocations: 1857)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1906)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:33:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 5.8ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 15.4ms | Allocations: 3661)
+Completed 200 OK in 28ms (Views: 17.0ms | ActiveRecord: 0.9ms | Allocations: 5918)
+
+
+Started GET "/playall" for 2.38.42.151 at 2023-04-20 01:33:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playall as */*
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."file_type" = ?[0m  [["file_type", "song"]]
+  ↳ app/controllers/media_controller.rb:43:in `playall'
+Completed 200 OK in 10ms (ActiveRecord: 0.6ms | Allocations: 1921)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:33:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.9ms | Allocations: 78)
+  Rendered layout layouts/application.html.erb (Duration: 10.5ms | Allocations: 2560)
+Completed 200 OK in 24ms (Views: 12.2ms | ActiveRecord: 0.6ms | Allocations: 4448)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:33:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1817)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:33:53 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.6ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1843)
+
+

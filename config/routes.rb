@@ -5,6 +5,8 @@ Rails.application.routes.draw do
     post 'media/create', to: 'media#create'
     get '/media/:id/stream', to: 'media#stream', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download', as: 'download_medium'
+    get '/media/:id/playmusic', to: 'media#playmusic', as: 'playmusic_medium'
+    get '/media/:id/playmovie', to: 'media#playmovie', as: 'playmovie_medium'
     get '*path', to: 'errors#not_found', via: :all
     get '/', to: 'application#template'
 end

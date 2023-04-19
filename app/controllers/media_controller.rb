@@ -21,9 +21,20 @@ class MediaController < ApplicationController
     #stream a medium
     def stream
         @medium = Medium.find(params[:id])
-        @mpath=@medium.file.path
-        puts @mpath
+        @extension=@medium.extension
+        render 'stream'
     end
+
+    def playmusic
+        @medium=Medium.find(params[:id])
+        send_file @medium.file.path, type: "audio/mp3", disposition: 'inline', x_sendfile: true
+    end
+    
+    def playmovie
+        @medium=Medium.find(params[:id])
+        send_file @medium.file.path, type: "video/mp4", disposition: 'inline', x_sendfile: true
+    end
+    
     
     #download a medium
     def download

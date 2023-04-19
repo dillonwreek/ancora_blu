@@ -4080,3 +4080,983 @@ Processing by MediaController#index as HTML
 Completed 200 OK in 36ms (Views: 22.7ms | ActiveRecord: 1.6ms | Allocations: 7787)
 
 
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:23:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 10.2ms | Allocations: 3052)
+  Rendered layout layouts/application.html.erb (Duration: 454.3ms | Allocations: 107301)
+Completed 200 OK in 558ms (Views: 465.3ms | ActiveRecord: 2.7ms | Allocations: 159980)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:23:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.8ms)
+Completed 500 Internal Server Error in 16ms (ActiveRecord: 0.9ms | Allocations: 3125)
+
+
+  
+ActionController::MissingFile (Cannot read file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3):
+  
+app/controllers/media_controller.rb:24:in `stream'
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:24:25 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 5.4ms | Allocations: 1138)
+  Rendered layout layouts/application.html.erb (Duration: 34.9ms | Allocations: 14998)
+Completed 200 OK in 77ms (Views: 38.0ms | ActiveRecord: 3.7ms | Allocations: 29695)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:24:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 5.5ms | Allocations: 1610)
+  Rendered layout layouts/application.html.erb (Duration: 6.2ms | Allocations: 1682)
+Completed 500 Internal Server Error in 17ms (ActiveRecord: 0.3ms | Allocations: 3415)
+
+
+  
+ActionView::Template::Error (undefined method `file' for nil:NilClass):
+    1: <div data-controller="media">
+    2: <audio id="player" controls>
+    3:   <source src="<%@medium.file.path%>">
+    4: </audio>
+    5: </div>
+  
+app/views/media/stream.html.erb:3
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" ORDER BY "media"."id" ASC LIMIT ?[0m  [["LIMIT", 1]]
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:26:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 4.2ms | Allocations: 2640)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | Allocations: 2742)
+Completed 500 Internal Server Error in 69ms (ActiveRecord: 1.8ms | Allocations: 32251)
+
+
+  
+ActionView::Template::Error (undefined method `file' for nil:NilClass):
+    1: <div data-controller="media">
+    2: <audio id="player" controls>
+    3:   <source src="<%@medium.file.path%>">
+    4: </audio>
+    5: </div>
+  
+app/views/media/stream.html.erb:3
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:31:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.9ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.1ms | Allocations: 165)
+  Rendered layout layouts/application.html.erb (Duration: 107.4ms | Allocations: 34757)
+Completed 200 OK in 221ms (Views: 111.3ms | ActiveRecord: 7.9ms | Allocations: 64197)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:32:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 14.9ms | Allocations: 2780)
+  Rendered layout layouts/application.html.erb (Duration: 137.1ms | Allocations: 37627)
+Completed 200 OK in 275ms (Views: 144.8ms | ActiveRecord: 3.2ms | Allocations: 88177)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:32:19 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.2ms | Allocations: 145)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | Allocations: 2385)
+Completed 200 OK in 21ms (Views: 9.7ms | ActiveRecord: 0.6ms | Allocations: 5440)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:33:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 5.8ms | Allocations: 974)
+  Rendered layout layouts/application.html.erb (Duration: 16.2ms | Allocations: 3206)
+Completed 200 OK in 29ms (Views: 17.8ms | ActiveRecord: 0.7ms | Allocations: 5288)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-19 16:33:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f481ce074d0 @tempfile=#<Tempfile:/tmp/RackMultipart20230419-326590-9b7evy.mp3>, @original_filename="Without Me.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"Without Me.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.6ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "Without_Me"], ["size", 4654767], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-19 14:33:47.496123"], ["updated_at", "2023-04-19 14:33:47.496123"], ["file", "Without_Me.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (10.3ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 48ms (ActiveRecord: 11.3ms | Allocations: 7105)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-19 16:33:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 3.1ms | Allocations: 1060)
+  Rendered layout layouts/application.html.erb (Duration: 9.3ms | Allocations: 3420)
+Completed 200 OK in 18ms (Views: 10.5ms | ActiveRecord: 0.5ms | Allocations: 5625)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:33:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 14.9ms | Allocations: 2245)
+Completed 200 OK in 32ms (Views: 17.6ms | ActiveRecord: 1.0ms | Allocations: 4212)
+
+
+Started GET "/" for 87.99.130.193 at 2023-04-19 16:34:57 +0200
+Cannot render console from 87.99.130.193! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 8.7ms | Allocations: 641)
+  Rendered layout layouts/application.html.erb (Duration: 18.7ms | Allocations: 3131)
+Completed 200 OK in 25ms (Views: 23.2ms | ActiveRecord: 0.0ms | Allocations: 4023)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 16:37:01 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 19.2ms | Allocations: 9631)
+  Rendered layout layouts/application.html.erb (Duration: 19.8ms | Allocations: 9720)
+Completed 500 Internal Server Error in 32ms (ActiveRecord: 0.6ms | Allocations: 12646)
+
+
+  
+ActionView::Template::Error ('nil' is not an ActiveModel-compatible object. It must implement :to_partial_path.):
+    1: <div data-controller="media">
+    2: <p style="color: green"><%= notice %></p>
+    3: 
+    4: <%= render @media %>
+    5: 
+    6: <div>
+    7: <a id="player" playsinline controls>
+  
+app/views/media/stream.html.erb:4
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:38:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 8.8ms | Allocations: 1839)
+  Rendered layout layouts/application.html.erb (Duration: 21.4ms | Allocations: 4553)
+Completed 200 OK in 39ms (Views: 25.8ms | ActiveRecord: 0.7ms | Allocations: 7662)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:38:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.2ms | Allocations: 1188)
+  Rendered layout layouts/application.html.erb (Duration: 2.6ms | Allocations: 1259)
+Completed 500 Internal Server Error in 12ms (ActiveRecord: 0.4ms | Allocations: 3449)
+
+
+  
+ActionView::Template::Error ('nil' is not an ActiveModel-compatible object. It must implement :to_partial_path.):
+    1: <div data-controller="media">
+    2: <p style="color: green"><%= notice %></p>
+    3: 
+    4: <%= render @article %>
+    5: 
+    6: <div>
+    7: <audio id="player" controls>
+  
+app/views/media/stream.html.erb:4
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:38:46 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 7.0ms | Allocations: 1839)
+  Rendered layout layouts/application.html.erb (Duration: 25.2ms | Allocations: 4535)
+Completed 200 OK in 39ms (Views: 29.6ms | ActiveRecord: 0.6ms | Allocations: 7439)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:38:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.8ms | Allocations: 175)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | Allocations: 2402)
+Completed 200 OK in 31ms (Views: 18.1ms | ActiveRecord: 0.9ms | Allocations: 4619)
+
+
+Started GET "/media/12/type=%22audio/mp3%22" for 2.38.42.151 at 2023-04-19 16:38:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"media/12/type=\"audio/mp3\""}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 9)
+Completed 404 Not Found in 11ms (Views: 8.8ms | ActiveRecord: 0.0ms | Allocations: 1013)
+
+
+Started GET "/media/12/type=%22audio/mp3%22" for 2.38.42.151 at 2023-04-19 16:38:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"media/12/type=\"audio/mp3\""}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 4ms (Views: 2.2ms | ActiveRecord: 0.0ms | Allocations: 267)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:39:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 13.6ms | Allocations: 1839)
+  Rendered layout layouts/application.html.erb (Duration: 34.1ms | Allocations: 4535)
+Completed 200 OK in 62ms (Views: 44.4ms | ActiveRecord: 1.1ms | Allocations: 7664)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:39:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.0ms | Allocations: 175)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | Allocations: 2402)
+Completed 200 OK in 22ms (Views: 10.5ms | ActiveRecord: 0.6ms | Allocations: 4619)
+
+
+Started GET "/media/12/type=%22audio/mp3%22" for 2.38.42.151 at 2023-04-19 16:39:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"media/12/type=\"audio/mp3\""}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 7)
+Completed 404 Not Found in 7ms (Views: 5.0ms | ActiveRecord: 0.0ms | Allocations: 728)
+
+
+Started GET "/media/12/type=%22audio/mp3%22" for 2.38.42.151 at 2023-04-19 16:39:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"media/12/type=\"audio/mp3\""}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 4ms (Views: 2.2ms | ActiveRecord: 0.0ms | Allocations: 259)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:39:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.7ms | Allocations: 222)
+  Rendered layout layouts/application.html.erb (Duration: 26.0ms | Allocations: 2961)
+Completed 200 OK in 54ms (Views: 34.4ms | ActiveRecord: 1.1ms | Allocations: 5975)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:39:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 7.6ms | Allocations: 1759)
+  Rendered layout layouts/application.html.erb (Duration: 15.7ms | Allocations: 3991)
+Completed 200 OK in 28ms (Views: 17.2ms | ActiveRecord: 0.6ms | Allocations: 6313)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:39:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.3ms | Allocations: 21)
+  Rendered layout layouts/application.html.erb (Duration: 11.9ms | Allocations: 2248)
+Completed 200 OK in 27ms (Views: 14.3ms | ActiveRecord: 0.8ms | Allocations: 4226)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:48:09 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 11.9ms | Allocations: 2823)
+  Rendered layout layouts/application.html.erb (Duration: 144.8ms | Allocations: 46775)
+Completed 200 OK in 243ms (Views: 152.7ms | ActiveRecord: 2.7ms | Allocations: 97347)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:48:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 1.4ms | Allocations: 185)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | Allocations: 2552)
+Completed 200 OK in 27ms (Views: 12.7ms | ActiveRecord: 0.8ms | Allocations: 5606)
+
+
+Started HEAD "/" for 179.43.187.164 at 2023-04-19 16:54:52 +0200
+Cannot render console from 179.43.187.164! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 8.4ms | Allocations: 636)
+  Rendered layout layouts/application.html.erb (Duration: 18.7ms | Allocations: 3267)
+Completed 200 OK in 24ms (Views: 23.3ms | Allocations: 4147)
+
+
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? LIMIT ?[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:56:13 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 7.5ms | Allocations: 2823)
+  Rendered layout layouts/application.html.erb (Duration: 196.1ms | Allocations: 46719)
+Completed 200 OK in 276ms (Views: 201.4ms | ActiveRecord: 2.4ms | Allocations: 97296)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:56:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.3ms | Allocations: 185)
+  Rendered layout layouts/application.html.erb (Duration: 21.2ms | Allocations: 2552)
+Completed 200 OK in 38ms (Views: 25.2ms | ActiveRecord: 0.8ms | Allocations: 5612)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 16:59:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 8.7ms | Allocations: 1839)
+  Rendered layout layouts/application.html.erb (Duration: 20.4ms | Allocations: 4674)
+Completed 200 OK in 39ms (Views: 26.1ms | ActiveRecord: 0.7ms | Allocations: 7601)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 16:59:57 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.2ms | Allocations: 177)
+  Rendered layout layouts/application.html.erb (Duration: 14.3ms | Allocations: 2543)
+Completed 200 OK in 31ms (Views: 16.1ms | ActiveRecord: 0.9ms | Allocations: 4776)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:00:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.3ms | Allocations: 176)
+  Rendered layout layouts/application.html.erb (Duration: 23.8ms | Allocations: 3065)
+Completed 200 OK in 42ms (Views: 30.9ms | ActiveRecord: 0.5ms | Allocations: 5846)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:00:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 18.6ms | Allocations: 2391)
+Completed 200 OK in 37ms (Views: 21.3ms | ActiveRecord: 1.1ms | Allocations: 4556)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:00:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 10.0ms | Allocations: 2384)
+Completed 200 OK in 23ms (Views: 11.8ms | ActiveRecord: 0.6ms | Allocations: 4362)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:05:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 11.4ms | Allocations: 2383)
+Completed 200 OK in 24ms (Views: 13.1ms | ActiveRecord: 0.6ms | Allocations: 4338)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:05:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 11.3ms | Allocations: 2383)
+Completed 200 OK in 24ms (Views: 12.8ms | ActiveRecord: 0.6ms | Allocations: 4334)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:05:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 11.6ms | Allocations: 2383)
+Completed 200 OK in 25ms (Views: 13.5ms | ActiveRecord: 0.7ms | Allocations: 4336)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:06:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 19.2ms | Allocations: 2383)
+Completed 200 OK in 46ms (Views: 24.0ms | ActiveRecord: 1.2ms | Allocations: 4338)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:06:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 16.4ms | Allocations: 2383)
+Completed 200 OK in 33ms (Views: 18.9ms | ActiveRecord: 1.1ms | Allocations: 4326)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:06:25 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 15.8ms | Allocations: 2383)
+Completed 200 OK in 33ms (Views: 18.5ms | ActiveRecord: 1.0ms | Allocations: 4346)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:06:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 27.3ms | Allocations: 2383)
+Completed 200 OK in 47ms (Views: 30.2ms | ActiveRecord: 1.0ms | Allocations: 4346)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-19 17:07:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 8.9ms | Allocations: 636)
+  Rendered layout layouts/application.html.erb (Duration: 27.1ms | Allocations: 3266)
+Completed 200 OK in 36ms (Views: 34.0ms | ActiveRecord: 0.0ms | Allocations: 4168)
+
+
+Started GET "/users/sign_in" for 2.38.42.151 at 2023-04-19 17:07:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 7.4ms | Allocations: 996)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 98.3ms | Allocations: 10346)
+  Rendered layout layouts/application.html.erb (Duration: 117.7ms | Allocations: 12910)
+Completed 200 OK in 141ms (Views: 130.0ms | ActiveRecord: 0.0ms | Allocations: 15296)
+
+
+Started POST "/users/sign_in" for 2.38.42.151 at 2023-04-19 17:07:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "user"=>{"email"=>"dillonwreek@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"0"}, "commit"=>"Log in"}
+  [1m[36mUser Load (1.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["email", "dillonwreek@gmail.com"], ["LIMIT", 1]]
+Redirected to http://rails.ddns.net/
+Completed 303 See Other in 420ms (ActiveRecord: 1.2ms | Allocations: 5931)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-19 17:07:32 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 12.1ms | Allocations: 1508)
+  Rendered layout layouts/application.html.erb (Duration: 34.9ms | Allocations: 3999)
+Completed 200 OK in 40ms (Views: 37.2ms | ActiveRecord: 0.6ms | Allocations: 4379)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-19 17:07:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 12.9ms | Allocations: 1768)
+  Rendered layout layouts/application.html.erb (Duration: 31.9ms | Allocations: 4137)
+Completed 200 OK in 57ms (Views: 37.0ms | ActiveRecord: 1.1ms | Allocations: 6297)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:07:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | Allocations: 2383)
+Completed 200 OK in 33ms (Views: 18.7ms | ActiveRecord: 0.9ms | Allocations: 4364)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:07:49 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | Allocations: 2383)
+Completed 200 OK in 34ms (Views: 18.9ms | ActiveRecord: 1.3ms | Allocations: 4336)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:07:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 19.8ms | Allocations: 2383)
+Completed 200 OK in 40ms (Views: 23.2ms | ActiveRecord: 1.0ms | Allocations: 4332)
+
+
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-19 17:13:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 8.3ms | Allocations: 2383)
+Completed 200 OK in 21ms (Views: 9.7ms | ActiveRecord: 1.7ms | Allocations: 4576)
+
+
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-19 17:19:47 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+Completed 500 Internal Server Error in 43ms (ActiveRecord: 1.6ms | Allocations: 16892)
+
+
+  
+NameError (undefined local variable or method `medium' for #<MediaController:0x00000000012318>
+Did you mean?  @medium):
+  
+app/controllers/media_controller.rb:24:in `stream'
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-19 17:19:59 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.3ms | Allocations: 12)
+  Rendered layout layouts/application.html.erb (Duration: 75.1ms | Allocations: 14796)
+Completed 200 OK in 165ms (Views: 82.4ms | ActiveRecord: 6.8ms | Allocations: 29972)
+
+
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-19 17:20:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 12)
+  Rendered layout layouts/application.html.erb (Duration: 23.6ms | Allocations: 14688)
+Completed 200 OK in 61ms (Views: 26.0ms | ActiveRecord: 3.0ms | Allocations: 29834)
+
+
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-19 17:20:34 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.8ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 12)
+  Rendered layout layouts/application.html.erb (Duration: 59.1ms | Allocations: 14688)
+Completed 200 OK in 144ms (Views: 64.1ms | ActiveRecord: 7.7ms | Allocations: 29796)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:48:08 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 12)
+  Rendered layout layouts/application.html.erb (Duration: 24.0ms | Allocations: 14797)
+Completed 200 OK in 65ms (Views: 27.6ms | ActiveRecord: 1.2ms | Allocations: 29181)
+
+
+Started GET "/media/10/download" for 2.38.42.151 at 2023-04-19 17:48:14 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#download as HTML
+  Parameters: {"id"=>"10"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 10], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:30:in `download'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/10/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_.epub (0.8ms)
+Completed 500 Internal Server Error in 12ms (ActiveRecord: 0.7ms | Allocations: 2384)
+
+
+  
+ActionController::MissingFile (Cannot read file /home/vessel/enviroment/ancora_blu/app/assets/media/10/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_.epub):
+  
+app/controllers/media_controller.rb:31:in `download'
+Started POST "/media/create" for 2.38.42.151 at 2023-04-19 17:48:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f3dac2dedd0 @tempfile=#<Tempfile:/tmp/RackMultipart20230419-328694-5r132w.epub>, @original_filename="The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_ (1).epub", @content_type="application/epub+zip", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_ (1).epub\"\r\nContent-Type: application/epub+zip\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.6ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library___1_.epub"], ["size", 1201406], ["extension", "epub"], ["file_type", "various"], ["description", nil], ["created_at", "2023-04-19 15:48:43.483948"], ["updated_at", "2023-04-19 15:48:43.483948"], ["file", "The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library___1_.epub"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (13.8ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 43ms (ActiveRecord: 14.9ms | Allocations: 6217)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-19 17:48:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.9ms | Allocations: 1176)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | Allocations: 3678)
+Completed 200 OK in 18ms (Views: 10.5ms | ActiveRecord: 0.5ms | Allocations: 5895)
+
+
+Started GET "/media/13/download" for 2.38.42.151 at 2023-04-19 17:48:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#download as HTML
+  Parameters: {"id"=>"13"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 13], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:30:in `download'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/13/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library___1_.epub (1.2ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1918)
+
+
+Started GET "/media/13/download" for 2.38.42.151 at 2023-04-19 17:48:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#download as HTML
+  Parameters: {"id"=>"13"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 13], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:30:in `download'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/13/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library___1_.epub (0.9ms)
+Completed 200 OK in 16ms (ActiveRecord: 1.7ms | Allocations: 2072)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-19 17:48:49 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 19.0ms | Allocations: 2406)
+Completed 200 OK in 36ms (Views: 22.2ms | ActiveRecord: 1.0ms | Allocations: 4360)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-19 17:49:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f3d88dc1af0 @tempfile=#<Tempfile:/tmp/RackMultipart20230419-328694-s41pyg.mp3>, @original_filename="heuristics.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"heuristics.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (1.2ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "heuristics"], ["size", 3419785], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-19 15:49:17.098680"], ["updated_at", "2023-04-19 15:49:17.098680"], ["file", "heuristics.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (14.2ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 70ms (ActiveRecord: 15.9ms | Allocations: 4040)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-19 17:49:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 9.4ms | Allocations: 1085)
+  Rendered layout layouts/application.html.erb (Duration: 22.5ms | Allocations: 3467)
+Completed 200 OK in 40ms (Views: 25.1ms | ActiveRecord: 1.3ms | Allocations: 5649)
+
+
+Started GET "/media/14/stream" for 2.38.42.151 at 2023-04-19 17:49:18 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 15.7ms | Allocations: 2394)
+Completed 200 OK in 35ms (Views: 19.1ms | ActiveRecord: 0.9ms | Allocations: 4365)
+
+
+Started GET "/media/14/stream" for 2.38.42.151 at 2023-04-19 17:49:36 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.2ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | Allocations: 2394)
+Completed 200 OK in 32ms (Views: 18.4ms | ActiveRecord: 1.0ms | Allocations: 4361)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-19 17:51:54 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
+  Rendered layout layouts/application.html.erb (Duration: 9.2ms | Allocations: 2449)
+Completed 200 OK in 22ms (Views: 11.0ms | ActiveRecord: 0.7ms | Allocations: 4404)
+
+
+Started GET "/media/10/download" for 2.38.42.151 at 2023-04-19 17:51:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#download as HTML
+  Parameters: {"id"=>"10"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 10], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:30:in `download'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/10/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_.epub (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.5ms | Allocations: 1832)
+
+
+Started GET "/media/10/download" for 2.38.42.151 at 2023-04-19 17:51:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#download as HTML
+  Parameters: {"id"=>"10"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 10], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:30:in `download'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/10/The_Safe_Mortgage_Loan_Originator_National_Exam_Study_Guide__Patricia_OConnor___Z-Library_.epub (0.7ms)
+Completed 200 OK in 20ms (ActiveRecord: 1.5ms | Allocations: 1933)
+
+
+  [1m[36mMedium Load (0.9ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 13], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (1.1ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 13]]
+  [1m[36mTRANSACTION (12.2ms)[0m  [1m[36mcommit transaction[0m

@@ -1,8 +1,7 @@
 class Medium < ApplicationRecord
-    self.primary_key = "id"
-    attribute :id, :integer, default: nil
-    mount_uploader :file, MediumUploader
-    include ActiveModel::Dirty
-    FILE_TYPES = ["Songs", "Movies", "Images", "Various"]
-  end
-  
+  mount_uploader :file, MediumUploader
+  self.primary_key = "id"
+  attribute :id, :integer, default: nil
+  include ActiveModel::Dirty
+  FILE_TYPES = ["Songs", "Movies", "Images", "Various"]
+end

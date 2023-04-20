@@ -20,8 +20,7 @@ class MediaController < ApplicationController
 
     #stream a medium
     def stream
-        medium = Medium.find(params[:id])
-        send_file medium.file.path, disposition: 'inline'
+        @medium = Medium.find(params[:id])
     end
     
     #download a medium

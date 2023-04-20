@@ -4080,3 +4080,420 @@ Processing by MediaController#index as HTML
 Completed 200 OK in 36ms (Views: 22.7ms | ActiveRecord: 1.6ms | Allocations: 7787)
 
 
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? LIMIT ?[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:12:25 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 9.8ms | Allocations: 3052)
+  Rendered layout layouts/application.html.erb (Duration: 427.0ms | Allocations: 110342)
+Completed 200 OK in 532ms (Views: 436.3ms | ActiveRecord: 1.9ms | Allocations: 162667)
+
+
+Started GET "/users/sign_up" for 2.38.42.151 at 2023-04-20 17:13:28 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::RegistrationsController#new as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Redirected to http://rails.ddns.net/
+Filter chain halted as :require_no_authentication rendered or redirected
+Completed 302 Found in 170ms (ActiveRecord: 0.4ms | Allocations: 6537)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-20 17:13:28 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 6.3ms | Allocations: 1923)
+  Rendered layout layouts/application.html.erb (Duration: 12.2ms | Allocations: 4375)
+Completed 200 OK in 15ms (Views: 14.5ms | ActiveRecord: 0.2ms | Allocations: 5283)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 17:13:30 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 5.2ms | Allocations: 975)
+  Rendered layout layouts/application.html.erb (Duration: 15.7ms | Allocations: 3211)
+Completed 200 OK in 30ms (Views: 18.0ms | ActiveRecord: 0.8ms | Allocations: 5384)
+
+
+Started GET "/media/9/stream" for 2.38.42.151 at 2023-04-20 17:13:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/_player.html.erb (Duration: 2.4ms | Allocations: 393)
+  Rendered media/_stream_controller.html.erb (Duration: 1.7ms | Allocations: 209)
+  Rendered media/stream.html.erb within layouts/application (Duration: 7.8ms | Allocations: 1051)
+  Rendered layout layouts/application.html.erb (Duration: 17.4ms | Allocations: 3278)
+Completed 200 OK in 32ms (Views: 19.0ms | ActiveRecord: 0.7ms | Allocations: 6010)
+
+
+Started GET "/uploads/media/9/Gangsta_s_Paradise.mp3" for 2.38.42.151 at 2023-04-20 17:13:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as MP3
+  Parameters: {"path"=>"uploads/media/9/Gangsta_s_Paradise"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 9)
+Completed 404 Not Found in 8ms (Views: 6.4ms | ActiveRecord: 0.0ms | Allocations: 1003)
+
+
+Started GET "/uploads/media/9/Gangsta_s_Paradise.mp3" for 2.38.42.151 at 2023-04-20 17:13:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as MP3
+  Parameters: {"path"=>"uploads/media/9/Gangsta_s_Paradise"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 2ms (Views: 1.3ms | ActiveRecord: 0.0ms | Allocations: 261)
+
+
+Started GET "/uploads/media/9/Gangsta_s_Paradise.mp3" for 2.38.42.151 at 2023-04-20 17:13:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as MP3
+  Parameters: {"path"=>"uploads/media/9/Gangsta_s_Paradise"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 2ms (Views: 1.3ms | ActiveRecord: 0.0ms | Allocations: 237)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:13:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x0000564152bb9790 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-wsx2pd.mp3>, @original_filename="Temp0 - Drone So Hard (N ggas in Paris SC2 Parody).mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"Temp0 - Drone So Hard (N ggas in Paris SC2 Parody).mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.5ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "Temp0_-_Drone_So_Hard__N_ggas_in_Paris_SC2_Parody_"], ["size", 3706984], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:13:41.703816"], ["updated_at", "2023-04-20 15:13:41.703816"], ["file", "Temp0_-_Drone_So_Hard__N_ggas_in_Paris_SC2_Parody_.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (11.3ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 54ms (ActiveRecord: 12.2ms | Allocations: 7100)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:13:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1061)
+  Rendered layout layouts/application.html.erb (Duration: 9.3ms | Allocations: 3417)
+Completed 200 OK in 19ms (Views: 11.0ms | ActiveRecord: 0.8ms | Allocations: 5676)
+
+
+Started GET "/media/12/stream" for 2.38.42.151 at 2023-04-20 17:13:43 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/_player.html.erb (Duration: 0.9ms | Allocations: 123)
+  Rendered media/_stream_controller.html.erb (Duration: 0.3ms | Allocations: 25)
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.6ms | Allocations: 281)
+  Rendered layout layouts/application.html.erb (Duration: 12.9ms | Allocations: 2508)
+Completed 200 OK in 27ms (Views: 14.6ms | ActiveRecord: 0.6ms | Allocations: 4507)
+
+
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" ORDER BY "media"."id" ASC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.7ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 1]]
+  [1m[36mTRANSACTION (18.7ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.6ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 3]]
+  [1m[36mTRANSACTION (12.3ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.6ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 4]]
+  [1m[36mTRANSACTION (12.5ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 5], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.6ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 5]]
+  [1m[36mTRANSACTION (12.0ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 6], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 7], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.5ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 8]]
+  [1m[36mTRANSACTION (9.8ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 9], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.7ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 9]]
+  [1m[36mTRANSACTION (21.4ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 10], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.7ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 10]]
+  [1m[36mTRANSACTION (9.3ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 11], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.6ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 11]]
+  [1m[36mTRANSACTION (12.9ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 12], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mMedium Destroy (0.7ms)[0m  [1m[31mDELETE FROM "media" WHERE "media"."id" = ?[0m  [["id", 12]]
+  [1m[36mTRANSACTION (13.8ms)[0m  [1m[36mcommit transaction[0m
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:31:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f6948a989c8 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-4ea2u0.mp3>, @original_filename="RDP.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"RDP.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.6ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "RDP"], ["size", 3828450], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:31:31.456688"], ["updated_at", "2023-04-20 15:31:31.456688"], ["file", "RDP.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (12.9ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 54ms (ActiveRecord: 15.1ms | Allocations: 4289)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:31:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.2ms | Allocations: 678)
+  Rendered layout layouts/application.html.erb (Duration: 7.3ms | Allocations: 2912)
+Completed 200 OK in 16ms (Views: 8.3ms | ActiveRecord: 0.6ms | Allocations: 5010)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:31:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f6928177418 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-ulh98x.mp3>, @original_filename="Gangsta's Paradise.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"Gangsta's Paradise.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.7ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "Gangsta_s_Paradise"], ["size", 3862053], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:31:51.575572"], ["updated_at", "2023-04-20 15:31:51.575572"], ["file", "Gangsta_s_Paradise.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (20.4ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 62ms (ActiveRecord: 21.6ms | Allocations: 4115)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:31:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.3ms | Allocations: 721)
+  Rendered layout layouts/application.html.erb (Duration: 7.6ms | Allocations: 2969)
+Completed 200 OK in 16ms (Views: 8.9ms | ActiveRecord: 0.4ms | Allocations: 5054)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00005641531c8b40 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-jmnt3a.mp3>, @original_filename="Crosstalk (feat. YTCracker).mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"Crosstalk (feat. YTCracker).mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (17.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.5ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "Crosstalk__feat._YTCracker_"], ["size", 4154475], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:02.192224"], ["updated_at", "2023-04-20 15:32:02.192224"], ["file", "Crosstalk__feat._YTCracker_.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (20.9ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 154ms (ActiveRecord: 39.3ms | Allocations: 4107)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.5ms | Allocations: 765)
+  Rendered layout layouts/application.html.erb (Duration: 9.9ms | Allocations: 2998)
+Completed 200 OK in 19ms (Views: 11.1ms | ActiveRecord: 0.4ms | Allocations: 5086)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x0000564151395d08 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-g7ml1k.mp3>, @original_filename="dreadditevelidot.onion.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"dreadditevelidot.onion.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.6ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "dreadditevelidot.onion"], ["size", 3494280], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:11.617804"], ["updated_at", "2023-04-20 15:32:11.617804"], ["file", "dreadditevelidot.onion.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (12.6ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 39ms (ActiveRecord: 13.6ms | Allocations: 4090)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:11 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.9ms | Allocations: 808)
+  Rendered layout layouts/application.html.erb (Duration: 8.7ms | Allocations: 3056)
+Completed 200 OK in 16ms (Views: 9.8ms | ActiveRecord: 0.5ms | Allocations: 5156)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:21 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x0000564151351b80 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-pe9vez.mp3>, @original_filename="shadow.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"shadow.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.9ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "shadow"], ["size", 2630292], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:21.249479"], ["updated_at", "2023-04-20 15:32:21.249479"], ["file", "shadow.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (20.9ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 58ms (ActiveRecord: 22.2ms | Allocations: 4099)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:21 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.5ms | Allocations: 851)
+  Rendered layout layouts/application.html.erb (Duration: 7.2ms | Allocations: 3099)
+Completed 200 OK in 15ms (Views: 8.3ms | ActiveRecord: 0.4ms | Allocations: 5205)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f69303b6820 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-z1z2ok.mp3>, @original_filename="traverse.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"traverse.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.5ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "traverse"], ["size", 3303143], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:35.701971"], ["updated_at", "2023-04-20 15:32:35.701971"], ["file", "traverse.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (20.8ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 53ms (ActiveRecord: 21.7ms | Allocations: 4079)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 2.9ms | Allocations: 894)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | Allocations: 3127)
+Completed 200 OK in 16ms (Views: 8.8ms | ActiveRecord: 0.4ms | Allocations: 5251)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x00007f6930746b98 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-2wodiz.mp3>, @original_filename="heuristics.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"heuristics.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.6ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "heuristics"], ["size", 3419785], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:41.330598"], ["updated_at", "2023-04-20 15:32:41.330598"], ["file", "heuristics.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (20.8ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 75ms (ActiveRecord: 21.9ms | Allocations: 4084)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:41 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 34.3ms | Allocations: 937)
+  Rendered layout layouts/application.html.erb (Duration: 55.3ms | Allocations: 3170)
+Completed 200 OK in 79ms (Views: 56.4ms | ActiveRecord: 0.4ms | Allocations: 5305)
+
+
+Started POST "/media/create" for 2.38.42.151 at 2023-04-20 17:32:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "medium"=>{"file"=>#<ActionDispatch::Http::UploadedFile:0x0000564152c2bd40 @tempfile=#<Tempfile:/tmp/RackMultipart20230420-412347-5fcncs.mp3>, @original_filename="tinnitus.mp3", @content_type="audio/mpeg", @headers="Content-Disposition: form-data; name=\"medium[file]\"; filename=\"tinnitus.mp3\"\r\nContent-Type: audio/mpeg\r\n">}, "commit"=>"Upload"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mMedium Create (0.5ms)[0m  [1m[32mINSERT INTO "media" ("name", "size", "extension", "file_type", "description", "created_at", "updated_at", "file") VALUES (?, ?, ?, ?, ?, ?, ?, ?)[0m  [["name", "tinnitus"], ["size", 4897371], ["extension", "mp3"], ["file_type", "song"], ["description", nil], ["created_at", "2023-04-20 15:32:50.300412"], ["updated_at", "2023-04-20 15:32:50.300412"], ["file", "tinnitus.mp3"]]
+  ↳ app/controllers/media_controller.rb:14:in `create'
+  [1m[36mTRANSACTION (19.7ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/controllers/media_controller.rb:14:in `create'
+Redirected to http://rails.ddns.net/media
+Completed 302 Found in 58ms (ActiveRecord: 20.7ms | Allocations: 4101)
+
+
+Started GET "/media" for 2.38.42.151 at 2023-04-20 17:32:50 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as TURBO_STREAM
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 3.6ms | Allocations: 980)
+  Rendered layout layouts/application.html.erb (Duration: 9.7ms | Allocations: 3228)
+Completed 200 OK in 20ms (Views: 11.0ms | ActiveRecord: 0.5ms | Allocations: 5380)
+
+
+Started GET "/media/20/stream" for 2.38.42.151 at 2023-04-20 17:32:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"20"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 20], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/_player.html.erb (Duration: 0.9ms | Allocations: 115)
+  Rendered media/_stream_controller.html.erb (Duration: 0.3ms | Allocations: 25)
+  Rendered media/stream.html.erb within layouts/application (Duration: 2.4ms | Allocations: 269)
+  Rendered layout layouts/application.html.erb (Duration: 11.3ms | Allocations: 2495)
+Completed 200 OK in 24ms (Views: 12.8ms | ActiveRecord: 0.8ms | Allocations: 4511)
+
+

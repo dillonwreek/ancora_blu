@@ -1,0 +1,7 @@
+<div data-controller="stream">
+<p style="color: green"><%= notice %></p>
+
+<%= render partial: 'media/player', locals: { medium: @medium } %>
+
+<%= render partial: 'media/stream_controller', locals: { medium: @medium } %>
+</div>

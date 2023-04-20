@@ -1,0 +1,17 @@
+<script>
+  const streamUrl = "<%= @medium.file.url %>";
+  const player = document.querySelector('#player');
+
+  let xhr = new XMLHttpRequest();
+  xhr.open('GET', streamUrl, true);
+  xhr.responseType = 'blob';
+
+  xhr.onload = function(e) {
+    if (this.status === 200) {
+      const blob = this.response;
+      player.src = URL.createObjectURL(blob);
+    }
+  };
+
+  xhr.send();
+</script>

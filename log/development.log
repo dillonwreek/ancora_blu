@@ -11814,3 +11814,777 @@ Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.6ms)
 Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1843)
 
 
+Started POST "/boaform/admin/formLogin" for 45.128.232.144 at 2023-04-20 01:37:05 +0200
+Cannot render console from 45.128.232.144! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  
+ActionController::RoutingError (No route matches [POST] "/boaform/admin/formLogin"):
+  
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:37:56 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 4.0ms | Allocations: 1360)
+  Rendered layout layouts/application.html.erb (Duration: 144.3ms | Allocations: 47606)
+Completed 200 OK in 273ms (Views: 156.5ms | ActiveRecord: 3.2ms | Allocations: 98564)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:37:57 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (4.6ms)
+Completed 200 OK in 13ms (ActiveRecord: 0.4ms | Allocations: 3894)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:37:57 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.6ms)
+Completed 200 OK in 19ms (ActiveRecord: 3.3ms | Allocations: 2091)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:38:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 5.3ms | Allocations: 1360)
+  Rendered layout layouts/application.html.erb (Duration: 151.8ms | Allocations: 47816)
+Completed 200 OK in 264ms (Views: 163.5ms | ActiveRecord: 2.9ms | Allocations: 98756)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:38:15 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (7.3ms)
+Completed 200 OK in 20ms (ActiveRecord: 0.6ms | Allocations: 3880)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:38:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.7ms)
+Completed 200 OK in 15ms (ActiveRecord: 2.0ms | Allocations: 2112)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:39:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 5.2ms | Allocations: 1360)
+  Rendered layout layouts/application.html.erb (Duration: 141.9ms | Allocations: 48411)
+Completed 200 OK in 262ms (Views: 154.5ms | ActiveRecord: 3.1ms | Allocations: 99361)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:39:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (4.3ms)
+Completed 200 OK in 13ms (ActiveRecord: 0.4ms | Allocations: 3866)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:39:35 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.6ms)
+Completed 200 OK in 19ms (ActiveRecord: 2.0ms | Allocations: 2240)
+
+
+Started GET "/" for 2.38.42.151 at 2023-04-20 01:50:00 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 12.6ms | Allocations: 2144)
+  Rendered layout layouts/application.html.erb (Duration: 23.3ms | Allocations: 4801)
+Completed 200 OK in 29ms (Views: 27.5ms | ActiveRecord: 1.8ms | Allocations: 5702)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:50:04 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.9ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 33.3ms | Allocations: 10002)
+  Rendered layout layouts/application.html.erb (Duration: 42.7ms | Allocations: 12614)
+Completed 200 OK in 56ms (Views: 44.2ms | ActiveRecord: 1.1ms | Allocations: 15002)
+
+
+Started GET "/media/17/stream" for 2.38.42.151 at 2023-04-20 01:50:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"17"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 17], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 88)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | Allocations: 2551)
+Completed 200 OK in 23ms (Views: 12.1ms | ActiveRecord: 0.7ms | Allocations: 4709)
+
+
+Started GET "/media/17/playmovie" for 2.38.42.151 at 2023-04-20 01:50:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"17"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 17], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/17/VID-20230119-WA0014.mp4 (0.6ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1850)
+
+
+Started GET "/media/17/playmovie" for 2.38.42.151 at 2023-04-20 01:50:07 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"17"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 17], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/17/VID-20230119-WA0014.mp4 (0.6ms)
+Completed 200 OK in 15ms (ActiveRecord: 2.0ms | Allocations: 2062)
+
+
+Started GET "/media/17/playmovie" for 2.38.42.151 at 2023-04-20 01:50:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"17"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 17], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/17/VID-20230119-WA0014.mp4 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1843)
+
+
+Started GET "/media/18/stream" for 2.38.42.151 at 2023-04-20 01:50:24 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 79)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | Allocations: 2541)
+Completed 200 OK in 23ms (Views: 12.1ms | ActiveRecord: 0.6ms | Allocations: 4428)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:50:24 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (0.7ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1814)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:50:24 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (0.6ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.5ms | Allocations: 1830)
+
+
+Started GET "/media/18/stream" for 2.38.42.151 at 2023-04-20 01:54:51 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 4.6ms | Allocations: 1361)
+  Rendered layout layouts/application.html.erb (Duration: 160.4ms | Allocations: 48187)
+Completed 200 OK in 289ms (Views: 172.4ms | ActiveRecord: 3.2ms | Allocations: 99136)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:54:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (4.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.5ms | Allocations: 3896)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:54:52 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (0.6ms)
+Completed 200 OK in 13ms (ActiveRecord: 1.8ms | Allocations: 2103)
+
+
+Started GET "/" for 193.32.162.159 at 2023-04-20 01:55:13 +0200
+Cannot render console from 193.32.162.159! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as */*
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 8.4ms | Allocations: 655)
+  Rendered layout layouts/application.html.erb (Duration: 19.9ms | Allocations: 3372)
+Completed 200 OK in 26ms (Views: 24.8ms | ActiveRecord: 0.0ms | Allocations: 4404)
+
+
+Started GET "/dispatch.asp" for 193.32.162.159 at 2023-04-20 01:55:23 +0200
+Cannot render console from 193.32.162.159! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 10)
+Completed 404 Not Found in 6ms (Views: 4.4ms | ActiveRecord: 0.0ms | Allocations: 940)
+
+
+Started GET "/media/18/stream" for 2.38.42.151 at 2023-04-20 01:56:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.9ms | Allocations: 101)
+  Rendered layout layouts/application.html.erb (Duration: 54.1ms | Allocations: 16376)
+Completed 200 OK in 67ms (Views: 56.7ms | ActiveRecord: 0.6ms | Allocations: 18493)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:56:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (0.4ms)
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1850)
+
+
+Started GET "/media/18/playmovie" for 2.38.42.151 at 2023-04-20 01:56:55 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmovie as */*
+  Parameters: {"id"=>"18"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 18], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:34:in `playmovie'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/18/VID-20230316-WA0007.mp4 (0.6ms)
+Completed 200 OK in 13ms (ActiveRecord: 0.7ms | Allocations: 1846)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:57:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 7.9ms | Allocations: 2959)
+  Rendered layout layouts/application.html.erb (Duration: 137.3ms | Allocations: 48471)
+Completed 200 OK in 222ms (Views: 141.9ms | ActiveRecord: 2.7ms | Allocations: 99130)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:57:20 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 4.2ms | Allocations: 954)
+  Rendered layout layouts/application.html.erb (Duration: 14.5ms | Allocations: 3418)
+Completed 200 OK in 31ms (Views: 17.4ms | ActiveRecord: 0.9ms | Allocations: 6307)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:57:20 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (6.7ms)
+Completed 200 OK in 19ms (ActiveRecord: 0.7ms | Allocations: 3698)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:57:20 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.5ms)
+Completed 200 OK in 14ms (ActiveRecord: 1.9ms | Allocations: 2090)
+
+
+Started GET "/" for 179.43.177.243 at 2023-04-20 01:58:55 +0200
+Cannot render console from 179.43.177.243! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 6.5ms | Allocations: 642)
+  Rendered layout layouts/application.html.erb (Duration: 47.4ms | Allocations: 18162)
+Completed 200 OK in 51ms (Views: 50.5ms | ActiveRecord: 0.0ms | Allocations: 19062)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:59:02 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (4.0ms)
+Completed 200 OK in 79ms (ActiveRecord: 2.6ms | Allocations: 49842)
+
+
+Started GET "/upload" for 2.38.42.151 at 2023-04-20 01:59:03 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 13.7ms | Allocations: 2941)
+  Rendered layout layouts/application.html.erb (Duration: 212.3ms | Allocations: 49301)
+Completed 200 OK in 252ms (Views: 222.4ms | ActiveRecord: 1.0ms | Allocations: 54616)
+
+
+Started GET "/media/3/stream" for 2.38.42.151 at 2023-04-20 01:59:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 3.6ms | Allocations: 954)
+  Rendered layout layouts/application.html.erb (Duration: 16.3ms | Allocations: 3418)
+Completed 200 OK in 31ms (Views: 19.5ms | ActiveRecord: 0.7ms | Allocations: 5629)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:05 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.7ms)
+Completed 200 OK in 14ms (ActiveRecord: 0.6ms | Allocations: 1954)
+
+
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.5ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.8ms)
+Completed 200 OK in 18ms (ActiveRecord: 2.8ms | Allocations: 2106)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:16 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1838)
+
+
+Started GET "/media/1/stream" for 2.38.42.151 at 2023-04-20 01:59:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 78)
+  Rendered layout layouts/application.html.erb (Duration: 11.5ms | Allocations: 2546)
+Completed 200 OK in 25ms (Views: 13.3ms | ActiveRecord: 0.6ms | Allocations: 4435)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:59:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.3ms)
+Completed 200 OK in 8ms (ActiveRecord: 0.6ms | Allocations: 1815)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:59:17 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.4ms)
+Completed 200 OK in 7ms (ActiveRecord: 0.4ms | Allocations: 1832)
+
+
+Started GET "/media/1/playmusic" for 2.38.42.151 at 2023-04-20 01:59:22 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/1/RDP.mp3 (0.7ms)
+Completed 200 OK in 13ms (ActiveRecord: 0.6ms | Allocations: 1823)
+
+
+Started GET "/media/4/stream" for 2.38.42.151 at 2023-04-20 01:59:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"4"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 78)
+  Rendered layout layouts/application.html.erb (Duration: 10.7ms | Allocations: 2541)
+Completed 200 OK in 24ms (Views: 12.4ms | ActiveRecord: 0.7ms | Allocations: 4442)
+
+
+Started GET "/media/4/playmusic" for 2.38.42.151 at 2023-04-20 01:59:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"4"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/4/tinnitus.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.7ms | Allocations: 1831)
+
+
+Started GET "/media/4/playmusic" for 2.38.42.151 at 2023-04-20 01:59:23 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"4"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/4/tinnitus.mp3 (0.8ms)
+Completed 200 OK in 14ms (ActiveRecord: 0.6ms | Allocations: 1858)
+
+
+Started GET "/media/4/playmusic" for 2.38.42.151 at 2023-04-20 01:59:25 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"4"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/4/tinnitus.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.5ms | Allocations: 1809)
+
+
+Started GET "/media/8/stream" for 2.38.42.151 at 2023-04-20 01:59:26 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.8ms | Allocations: 78)
+  Rendered layout layouts/application.html.erb (Duration: 11.8ms | Allocations: 2557)
+Completed 200 OK in 27ms (Views: 14.0ms | ActiveRecord: 1.9ms | Allocations: 4661)
+
+
+Started GET "/media/8/playmusic" for 2.38.42.151 at 2023-04-20 01:59:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/8/traverse.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1813)
+
+
+Started GET "/media/8/playmusic" for 2.38.42.151 at 2023-04-20 01:59:27 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/8/traverse.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1828)
+
+
+Started GET "/media/8/playmusic" for 2.38.42.151 at 2023-04-20 01:59:28 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/8/traverse.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1819)
+
+
+Started GET "/media/8/playmusic" for 2.38.42.151 at 2023-04-20 01:59:29 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"8"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 8], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/8/traverse.mp3 (0.5ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.6ms | Allocations: 1825)
+
+
+Started GET "/media/3/stream" for 2.38.42.151 at 2023-04-20 01:59:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:31 +0200
+  Rendering media/stream.html.erb within layouts/application
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.6ms | Allocations: 76)
+  Rendered layout layouts/application.html.erb (Duration: 14.4ms | Allocations: 3035)
+Completed 200 OK in 27ms (Views: 17.2ms | ActiveRecord: 0.5ms | Allocations: 5128)
+
+
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.4ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1805)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:31 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.6ms)
+Completed 200 OK in 12ms (ActiveRecord: 0.5ms | Allocations: 1863)
+
+
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 10ms (ActiveRecord: 0.5ms | Allocations: 1842)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:38 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1823)
+
+
+Started GET "/media/3/stream" for 2.38.42.151 at 2023-04-20 01:59:39 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:39 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.7ms | Allocations: 78)
+  Rendered layout layouts/application.html.erb (Duration: 13.0ms | Allocations: 2630)
+Completed 200 OK in 26ms (Views: 15.0ms | ActiveRecord: 0.6ms | Allocations: 4567)
+
+
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 11ms (ActiveRecord: 0.6ms | Allocations: 1835)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:39 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:39 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (6.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 45ms (ActiveRecord: 6.7ms | Allocations: 1919)
+
+
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.4ms)
+Completed 200 OK in 44ms (ActiveRecord: 0.7ms | Allocations: 1837)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:40 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.2ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.4ms)
+Completed 200 OK in 66ms (ActiveRecord: 0.5ms | Allocations: 1813)
+
+
+Started GET "/media/3/playmusic" for 2.38.42.151 at 2023-04-20 01:59:44 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"3"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/3/shadow.mp3 (0.5ms)
+Completed 200 OK in 13ms (ActiveRecord: 0.6ms | Allocations: 1809)
+
+
+Started GET "/media/14/stream" for 2.38.42.151 at 2023-04-20 01:59:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream as HTML
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:23:in `stream'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream.html.erb within layouts/application
+  Rendered media/stream.html.erb within layouts/application (Duration: 0.8ms | Allocations: 76)
+  Rendered layout layouts/application.html.erb (Duration: 13.2ms | Allocations: 2538)
+Completed 200 OK in 27ms (Views: 15.0ms | ActiveRecord: 0.6ms | Allocations: 4443)
+
+
+Started GET "/media/14/playmusic" for 2.38.42.151 at 2023-04-20 01:59:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.7ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/14/heuristics.mp3 (0.5ms)
+Completed 200 OK in 14ms (ActiveRecord: 1.0ms | Allocations: 1827)
+
+
+Started GET "/media/14/playmusic" for 2.38.42.151 at 2023-04-20 01:59:45 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/14/heuristics.mp3 (1.1ms)
+Completed 200 OK in 15ms (ActiveRecord: 0.6ms | Allocations: 1860)
+
+
+Started GET "/media/14/playmusic" for 2.38.42.151 at 2023-04-20 01:59:48 +0200
+Cannot render console from 2.38.42.151! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#playmusic as */*
+  Parameters: {"id"=>"14"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 14], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:29:in `playmusic'
+Sent file /home/vessel/enviroment/ancora_blu/app/assets/media/14/heuristics.mp3 (0.9ms)
+Completed 200 OK in 14ms (ActiveRecord: 0.7ms | Allocations: 1813)
+
+

@@ -7,4 +7,8 @@
 
 #ignore medias so it doesnt blow up github storage
 /app/assets/media
-/tmp/cache/bootsnap
+/tmp/cache/
+/tmp/pids
+/log/development.log
+log/development.log
+tmp/pids/server.pid

@@ -8,3 +8,8 @@
 #ignore medias so it doesnt blow up github storage
 /app/assets/media
 /tmp/cache/bootsnap
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep

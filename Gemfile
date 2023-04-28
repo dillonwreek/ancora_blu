@@ -6,6 +6,7 @@ ruby "3.0.2"
 gem 'devise'
 gem 'carrierwave'
 gem 'mini_magick'
+gem 'rest-client'
 
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"

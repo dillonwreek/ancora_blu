@@ -4,9 +4,12 @@
     <% end %>
 <% end %>
 <%= form_for @medium, url: media_create_path, html: { multipart: true } do |f| %>
-        <%= f.file_field :file %>
-        <%= f.submit "Upload" %>
+  <%= f.file_field :file, multiple: true %>
+  <%= f.submit "Upload" %>
 <% end %>
+<%= link_to "Playlist", playlist_path, target: '_blank', class: "btn btn-primary" %>
+
+
 
 <table class="media-table">
     <thead>
@@ -36,6 +39,8 @@
         <% end %>
     </tbody>
 </table>
+
+
 
 <style>
   .media-table {

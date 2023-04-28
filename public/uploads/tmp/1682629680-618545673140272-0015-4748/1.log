@@ -1,0 +1,33 @@
+DevTools failed to load source map: Could not load content for chrome-extension://gighmmpiobklfepjocnamgkkbiglidom/browser-polyfill.js.map: System error: net::ERR_FILE_NOT_FOUND
+controller.ts:20 Error connecting controller
+
+TypeError: Cannot read properties of undefined (reading 'dataset')
+    at t.connect (playlist_controller-77e0f27a214ffa05c3ece40c51993cccc3dd5cc8369cd49564e3e82fda221ae3.js:8:55)
+    at x.connect (controller.ts:20:39)
+    at K.connectContextForScope (controller.ts:20:39)
+    at controller.ts:20:39
+    at Array.forEach (<anonymous>)
+    at W.connectModule (controller.ts:20:39)
+    at W.loadDefinition (controller.ts:20:39)
+    at controller.ts:20:39
+    at Array.forEach (<anonymous>)
+    at H.load (controller.ts:20:39)
+
+{identifier: 'playlist', controller: t, element: div}
+handleError @ controller.ts:20
+handleError @ controller.ts:20
+connect @ controller.ts:20
+connectContextForScope @ controller.ts:20
+(anonymous) @ controller.ts:20
+connectModule @ controller.ts:20
+loadDefinition @ controller.ts:20
+(anonymous) @ controller.ts:20
+load @ controller.ts:20
+register @ controller.ts:20
+registerController @ stimulus-loading-1fc59770fb1654500044afd3f5f6d7d00800e5be36746d55b94a2963a7a228aa.js:82
+(anonymous) @ stimulus-loading-1fc59770fb1654500044afd3f5f6d7d00800e5be36746d55b94a2963a7a228aa.js:26
+Promise.then (async)
+registerControllerFromPath @ stimulus-loading-1fc59770fb1654500044afd3f5f6d7d00800e5be36746d55b94a2963a7a228aa.js:26
+(anonymous) @ stimulus-loading-1fc59770fb1654500044afd3f5f6d7d00800e5be36746d55b94a2963a7a228aa.js:10
+eagerLoadControllersFrom @ stimulus-loading-1fc59770fb1654500044afd3f5f6d7d00800e5be36746d55b94a2963a7a228aa.js:10
+(anonymous) @ index-2db729dddcc5b979110e98de4b6720f83f91a123172e87281d5a58410fc43806.js:7

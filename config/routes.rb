@@ -1,10 +1,25 @@
 Rails.application.routes.draw do
     devise_for :users
     resources :media, only: [:new, :create, :index]
-    get 'upload', to: 'media#index'
-    post 'media/create', to: 'media#create'
+    get '/uploads/*path', to: 'errors#direct_access', via: :all
+    get '/upload', to: 'media#index'
+    post '/media/create', to: 'media#create'
     get '/media/:id/stream', to: 'media#stream', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download', as: 'download_medium'
-    get '*path', to: 'errors#not_found', via: :all
+    get 'playlist', to: 'media#playlist'
     get '/', to: 'application#template'
+    
+    namespace :api do
+        namespace :v1 do
+            defaults format: :json do
+                get "/home/index", to: "home#index"
+                post "/home/create", to: "home#create"
+            end
+        end
+        get '*path', to: 'errors#not_found', via: :all
+    end
+    get '*path', to: 'errors#not_found', via: :all
+    
 end
+
+

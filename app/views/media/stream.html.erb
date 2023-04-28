@@ -1,7 +1,7 @@
-<div data-controller="stream">
-<p style="color: green"><%= notice %></p>
+<h1><%= @medium.name %></h1>  
 
-<%= render partial: 'media/player', locals: { medium: @medium } %>
-
-<%= render partial: 'media/stream_controller', locals: { medium: @medium } %>
-</div>
+<% if @medium.extension == "mp3" %>
+    <%= render partial: 'media/audio_player', locals: { medium: @medium } %>
+<% elsif @medium.extension == "mp4" %>
+    <%= render partial: 'media/movie_player', locals: { medium: @medium } %>
+<% end %>

@@ -4,8 +4,9 @@ Rails.application.routes.draw do
     get '/uploads/*path', to: 'errors#direct_access', via: :all
     get '/upload', to: 'media#index'
     post '/media/create', to: 'media#create'
-    get '/media/:id/stream', to: 'media#stream', as: 'stream_medium'
-    get '/media/:id/download', to: 'media#download', as: 'download_medium'
+    get '/stream/:id', to: 'media#stream_page'
+    get '/media/:id/stream', to: 'media#stream_file', as: 'stream_medium'
+    get '/media/:id/download', to: 'media#download_medium', as: 'download_medium'
     get 'playlist', to: 'media#playlist'
     get '/', to: 'application#template'
     

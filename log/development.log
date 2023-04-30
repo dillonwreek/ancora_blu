@@ -26881,3 +26881,224 @@ Cannot render console from 193.35.18.61! Allowed networks: 127.0.0.0/127.255.255
   
 ActionController::RoutingError (No route matches [POST] "/HNAP1"):
   
+Started GET "/" for 193.32.162.159 at 2023-04-30 10:04:06 +0200
+Cannot render console from 193.32.162.159! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as */*
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 1.3ms | Allocations: 177)
+  Rendered layout layouts/application.html.erb (Duration: 12.0ms | Allocations: 2453)
+Completed 200 OK in 15ms (Views: 13.8ms | Allocations: 2741)
+
+
+Started GET "/dispatch.asp" for 193.32.162.159 at 2023-04-30 10:04:16 +0200
+Cannot render console from 193.32.162.159! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 3ms (Views: 1.4ms | Allocations: 240)
+
+
+Started GET "/tasks" for 2.38.49.70 at 2023-04-30 10:05:40 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as HTML
+  Parameters: {"path"=>"tasks"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Completed 404 Not Found in 2ms (Views: 1.1ms | Allocations: 239)
+
+
+Started GET "/" for 162.243.141.19 at 2023-04-30 10:10:47 +0200
+Cannot render console from 162.243.141.19! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as */*
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 1.2ms | Allocations: 177)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | Allocations: 2445)
+Completed 200 OK in 14ms (Views: 12.5ms | Allocations: 2732)
+
+
+Started GET "/" for 34.76.158.233 at 2023-04-30 10:29:30 +0200
+Cannot render console from 34.76.158.233! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as */*
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 1.2ms | Allocations: 177)
+  Rendered layout layouts/application.html.erb (Duration: 10.8ms | Allocations: 2434)
+Completed 200 OK in 13ms (Views: 12.4ms | Allocations: 2721)
+
+
+Started GET "/" for 2.38.49.70 at 2023-04-30 10:47:15 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 46.5ms | Allocations: 21678)
+  Rendered layout layouts/application.html.erb (Duration: 132.5ms | Allocations: 62066)
+Completed 200 OK in 157ms (Views: 143.8ms | ActiveRecord: 1.3ms | Allocations: 68007)
+
+
+Started GET "/dispatch.asp" for 2.38.49.70 at 2023-04-30 10:47:28 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.3ms | Allocations: 10)
+Completed 404 Not Found in 7ms (Views: 5.4ms | ActiveRecord: 0.0ms | Allocations: 952)
+
+
+Started GET "/dispatch.asp" for 2.38.49.70 at 2023-04-30 10:48:09 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 5)
+Completed 404 Not Found in 2ms (Views: 1.1ms | ActiveRecord: 0.0ms | Allocations: 271)
+
+
+Started GET "/dispatch.asp" for 2.38.49.70 at 2023-04-30 10:50:06 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 13)
+Completed 404 Not Found in 15ms (Views: 6.5ms | ActiveRecord: 0.0ms | Allocations: 4770)
+
+
+Started GET "/dispatch.asp" for 2.38.49.70 at 2023-04-30 10:51:47 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ErrorsController#not_found as */*
+  Parameters: {"path"=>"dispatch"}
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 5)
+Completed 404 Not Found in 2ms (Views: 1.5ms | ActiveRecord: 0.0ms | Allocations: 272)
+
+
+Started GET "/users/sign_in" for 2.38.49.70 at 2023-04-30 10:51:56 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 2.4ms | Allocations: 1001)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 21.3ms | Allocations: 7495)
+  Rendered layout layouts/application.html.erb (Duration: 113.0ms | Allocations: 46176)
+Completed 200 OK in 176ms (Views: 121.7ms | ActiveRecord: 1.6ms | Allocations: 67053)
+
+
+Started GET "/" for 63.158.61.146 at 2023-04-30 11:14:34 +0200
+Cannot render console from 63.158.61.146! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ApplicationController#template as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  Rendered layouts/home.html.erb within layouts/application (Duration: 20.4ms | Allocations: 1145)
+  Rendered layout layouts/application.html.erb (Duration: 119.6ms | Allocations: 39813)
+Completed 200 OK in 141ms (Views: 132.1ms | ActiveRecord: 0.0ms | Allocations: 45753)
+
+
+Started GET "/users/sign_in" for 2.38.49.70 at 2023-04-30 11:39:39 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering devise/sessions/new.html.erb within layouts/application
+  Rendered devise/shared/_links.html.erb (Duration: 4.7ms | Allocations: 996)
+  Rendered devise/sessions/new.html.erb within layouts/application (Duration: 29.7ms | Allocations: 7093)
+  Rendered layout layouts/application.html.erb (Duration: 38.6ms | Allocations: 9520)
+Completed 200 OK in 88ms (Views: 43.8ms | ActiveRecord: 2.8ms | Allocations: 29132)
+
+
+Started POST "/users/sign_in" for 2.38.49.70 at 2023-04-30 11:39:45 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by Devise::SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "user"=>{"email"=>"dillonwreek@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"0"}, "commit"=>"Log in"}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["email", "dillonwreek@gmail.com"], ["LIMIT", 1]]
+Redirected to http://rails.ddns.net/
+Completed 303 See Other in 323ms (ActiveRecord: 0.6ms | Allocations: 7429)
+
+
+Started GET "/" for 2.38.49.70 at 2023-04-30 11:39:46 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by ApplicationController#template as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering layouts/home.html.erb within layouts/application
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/layouts/home.html.erb:4
+  Rendered layouts/home.html.erb within layouts/application (Duration: 4.8ms | Allocations: 1634)
+  Rendered layout layouts/application.html.erb (Duration: 10.5ms | Allocations: 3988)
+Completed 200 OK in 12ms (Views: 11.2ms | ActiveRecord: 0.3ms | Allocations: 4374)
+
+
+Started GET "/upload" for 2.38.49.70 at 2023-04-30 11:39:47 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.4ms)[0m  [1m[34mSELECT "media".* FROM "media"[0m
+  ↳ app/controllers/media_controller.rb:8:in `group_by'
+  Rendering layout layouts/application.html.erb
+  Rendering media/index.html.erb within layouts/application
+  Rendered media/index.html.erb within layouts/application (Duration: 9.6ms | Allocations: 2096)
+  Rendered layout layouts/application.html.erb (Duration: 19.2ms | Allocations: 4552)
+Completed 200 OK in 93ms (Views: 23.6ms | ActiveRecord: 2.2ms | Allocations: 28142)
+
+
+Started GET "/stream/96" for 2.38.49.70 at 2023-04-30 11:39:49 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream_page as HTML
+  Parameters: {"id"=>"96"}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.6ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 96], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:24:in `stream_page'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream_page.html.erb within layouts/application
+  Rendered media/_audio_player.html.erb (Duration: 2.4ms | Allocations: 278)
+  Rendered media/stream_page.html.erb within layouts/application (Duration: 5.7ms | Allocations: 649)
+  Rendered layout layouts/application.html.erb (Duration: 14.5ms | Allocations: 2887)
+Completed 200 OK in 31ms (Views: 16.2ms | ActiveRecord: 1.0ms | Allocations: 5838)
+
+
+Started GET "/media/96/stream" for 2.38.49.70 at 2023-04-30 11:39:49 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream_file as */*
+  Parameters: {"id"=>"96"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 96], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:28:in `stream_file'
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 9)
+Sent data  (3.4ms)
+Completed 206 Partial Content in 18ms (Views: 2.8ms | ActiveRecord: 0.6ms | Allocations: 2402)
+
+
+Started GET "/stream/96" for 2.38.49.70 at 2023-04-30 11:39:54 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream_page as HTML
+  Parameters: {"id"=>"96"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 96], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:24:in `stream_page'
+  Rendering layout layouts/application.html.erb
+  Rendering media/stream_page.html.erb within layouts/application
+  Rendered media/_audio_player.html.erb (Duration: 0.7ms | Allocations: 136)
+  Rendered media/stream_page.html.erb within layouts/application (Duration: 1.4ms | Allocations: 208)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | Allocations: 2566)
+Completed 200 OK in 24ms (Views: 12.9ms | ActiveRecord: 0.6ms | Allocations: 4767)
+
+
+Started GET "/media/96/stream" for 2.38.49.70 at 2023-04-30 11:39:55 +0200
+Cannot render console from 2.38.49.70! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by MediaController#stream_file as */*
+  Parameters: {"id"=>"96"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? ORDER BY "users"."id" ASC LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mMedium Load (0.3ms)[0m  [1m[34mSELECT "media".* FROM "media" WHERE "media"."id" = ? LIMIT ?[0m  [["id", 96], ["LIMIT", 1]]
+  ↳ app/controllers/media_controller.rb:28:in `stream_file'
+  Rendering text template
+  Rendered text template (Duration: 0.1ms | Allocations: 4)
+Sent data  (1.8ms)
+Completed 206 Partial Content in 17ms (Views: 1.3ms | ActiveRecord: 0.6ms | Allocations: 2074)
+
+

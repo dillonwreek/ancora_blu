@@ -1,0 +1,7 @@
+<h1><%= @streammable_file.name_clean %></h1>  
+
+<% if @streammable_file.extension == "mp3" %>
+    <%= render partial: 'private_files/audio_player', locals: { streammable_file: @streammable_file } %>
+<% elsif @streammable_file.extension == "mp4" %>
+    <%= render partial: 'private_files/movie_player', locals: { streammable_file: @streammable_file } %>
+<% end %>

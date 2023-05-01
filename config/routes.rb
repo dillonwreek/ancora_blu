@@ -7,7 +7,13 @@ Rails.application.routes.draw do
     get '/stream/:id', to: 'media#stream_page'
     get '/media/:id/stream', to: 'media#stream_file', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download_medium', as: 'download_medium'
-    get 'playlist', to: 'media#playlist'
+    get 'private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
+    get '/private/media', to: 'private_files#index'
+    post '/private/media/create', to: 'private_files#create'
+    get '/private/encrypted/stream/:id', to: 'private_files#stream_page'
+    get '/private/encrypted/media/:id/stream', to: 'private_files#stream_file', as: 'stream_private_medium'
+    get '/playlist', to: 'media#playlist'
+    get '/private/playlist', to: 'private_files#playlist'
     get '/', to: 'application#template'
     
     namespace :api do
@@ -17,7 +23,6 @@ Rails.application.routes.draw do
                 post "/home/create", to: "home#create"
             end
         end
-        get '*path', to: 'errors#not_found', via: :all
     end
     get '*path', to: 'errors#not_found', via: :all
     

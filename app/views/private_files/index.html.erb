@@ -7,7 +7,7 @@
   <%= f.file_field :file, multiple: true %>
   <%= f.submit "Upload" %>
 <% end %>
-<!-- <%= link_to "Playlist", playlist_path, target: '_blank', class: "btn btn-primary" %> -->
+<%= link_to "Playlist", private_playlist_path, target: '_blank', class: "btn btn-primary" %> 
 
 
 <%if @private_files.any?%>
@@ -30,7 +30,7 @@
                             <% if file_type == 'song' || file_type == 'movie' || file_type =='image' %>
                                 <%= link_to file.name_clean, "encrypted/stream/#{file.id}", target: '_blank' %>
                             <% else %>
-                                <%= link_to file.name_clean, download_medium_path(file) %>
+                                <%= link_to file.name_clean, download_private_medium_path(file) %>
                             <% end %>
                         <% end %>
                     </td>

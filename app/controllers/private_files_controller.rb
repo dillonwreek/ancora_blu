@@ -28,8 +28,15 @@ class PrivateFilesController < ApplicationController
 
     #stream a private_file
     def stream_page
-        @owned_files=get_file_list
-        @streammable_file = @owned_files.find(params[:id])
+        
+        @private_file = PrivateFile.find(params[:id])
+        owner=@private_file.owner
+        req_user=current_user.email
+        if owner!=req_user
+            redirect_to "/private/media", notice: "You are not the owner of this file"
+        else
+            @streammable_file = @private_file
+        end
     end
     
     def stream_file
@@ -52,7 +59,27 @@ class PrivateFilesController < ApplicationController
             send_file @streammable_file.file.path, type: 'audio/mp3', disposition: 'inline'
         end
     end
+    
+    def download_medium
+        medium = PrivateFile.find(params[:id])
+        owner=medium.owner
+        req_user=current_user.email
+        if owner!=req_user
+            redirect_to "/private/media", notice: "You are not the owner of this file"
+        else
+        send_file medium.file.path, disposition: 'attachment'
+        end
+    end
 
+    def playlist
+        owned_files=get_file_list
+        @songs=owned_files.where(file_type:"song")
+        @playlisturls = @songs.map { |medium| stream_private_medium_url(medium) }
+        @playlistnames = @songs.map { |medium| medium.name_clean }
+    end
+
+
+    private
 
     def medium_params
         params.require(:private_file).permit(file: [])

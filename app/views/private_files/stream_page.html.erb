@@ -1,7 +1,7 @@
-<h1><%= @medium.name_clean %></h1>  
+<h1><%= @streammable_file.name_clean %></h1>  
 
-<% if @medium.extension == "mp3" %>
-    <%= render partial: 'media/audio_player', locals: { medium: @medium } %>
-<% elsif @medium.extension == "mp4" %>
-    <%= render partial: 'media/movie_player', locals: { medium: @medium } %>
+<% if @streammable_file.extension == "mp3" %>
+    <%= render partial: 'private_files/audio_player', locals: { streammable_file: @streammable_file } %>
+<% elsif @streammable_file.extension == "mp4" %>
+    <%= render partial: 'private_files/movie_player', locals: { streammable_file: @streammable_file } %>
 <% end %>

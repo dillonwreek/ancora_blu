@@ -47,7 +47,7 @@ class MediaController < ApplicationController
     def playlist
         @songs=Medium.where(file_type:"song").shuffle
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
-        @playlistnames = @songs.map { |medium| medium.name }
+        @playlistnames = @songs.map { |medium| medium.name_clean }
     end
 
     #download a medium

@@ -30,7 +30,12 @@ class MediumUploader < CarrierWave::Uploader::Base
     else
       model.name = file.basename
     end
+    cleaned_name = model.name.gsub(/_/, ' ')
+    cleaned_name = cleaned_name.gsub(/(music video|official video|videoclip|lyrics|video ufficiale|Official Audio|Official Video|Official HD Video|Official 4K Video|Official music video|Official video with subtitles|Lyrics|YT2mp3.info|320kbps)/i, '')
+    cleaned_name= cleaned_name.gsub(/\s+/, ' ')
+    model.name_clean = cleaned_name
   end
+  
   
   # Choose what kind of storage to use for this uploader:
 

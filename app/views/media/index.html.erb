@@ -28,9 +28,9 @@
                     <td>
                         <% if file %>
                             <% if file_type == 'song' || file_type == 'movie' || file_type =='image' %>
-                                <%= link_to file.name, "/stream/#{file.id}", target: '_blank' %>
+                                <%= link_to file.name_clean, "/stream/#{file.id}", target: '_blank' %>
                             <% else %>
-                                <%= link_to file.name, download_medium_path(file) %>
+                                <%= link_to file.name_clean, download_medium_path(file) %>
                             <% end %>
                         <% end %>
                     </td>

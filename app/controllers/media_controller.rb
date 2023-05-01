@@ -6,6 +6,11 @@ class MediaController < ApplicationController
     def index
         @medium = Medium.new
         @mediums = Medium.all.group_by(&:file_type)
+        if current_user.famiglia
+            @famiglia = true
+        else
+            @famiglia = false
+        end
     end
 
     #create a new medium
@@ -65,7 +70,7 @@ class MediaController < ApplicationController
     
     #enabled emails
     def require_allowed_email
-      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com"].include?(current_user.email)
+        unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com"].include?(current_user.email)
             redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
         end
     end

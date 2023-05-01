@@ -1,0 +1,7 @@
+<h1><%= @famiglia_file.name_clean %></h1>  
+
+<% if @famiglia_file.extension == "mp3" %>
+    <%= render partial: 'famiglia_files/audio_player', locals: { famiglia_file: @famiglia_file } %>
+<% elsif @famiglia_file.extension == "mp4" %>
+    <%= render partial: 'famiglia_files/movie_player', locals: { famiglia_file: @famiglia_file } %>
+<% end %>

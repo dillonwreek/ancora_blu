@@ -7,6 +7,9 @@ Rails.application.routes.draw do
     get '/stream/:id', to: 'media#stream_page'
     get '/media/:id/stream', to: 'media#stream_file', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download_medium', as: 'download_medium'
+    get '/private/media', to: 'private_files#index'
+    post 'private/media/create', to: 'private_files#create'
+    get '/private/encrypted/stream/:id', to: 'private_files#stream_page'
     get 'playlist', to: 'media#playlist'
     get '/', to: 'application#template'
     

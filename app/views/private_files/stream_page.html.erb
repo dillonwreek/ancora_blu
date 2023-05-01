@@ -1,0 +1,7 @@
+<h1><%= @medium.name_clean %></h1>  
+
+<% if @medium.extension == "mp3" %>
+    <%= render partial: 'media/audio_player', locals: { medium: @medium } %>
+<% elsif @medium.extension == "mp4" %>
+    <%= render partial: 'media/movie_player', locals: { medium: @medium } %>
+<% end %>

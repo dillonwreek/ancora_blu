@@ -1,4 +1,5 @@
 <div data-controller="playlist" data-playlisturls='<%= @playlisturls.to_json %>' data-playlistnames='<%= @playlistnames.to_json %>'>
+<p>Note: click on a song in the list below to jump to it</p> 
   <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh;">
     <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
       <p id="songTitle"><%= @playlistnames.first %></p>

@@ -14,6 +14,7 @@ export default class extends Controller {
     nextButton = document.getElementById('next-button');
 
     connect(){
+        document.title = this.songTitle[0];
         const player = new Plyr('#playlist_player');
         this.element.querySelectorAll('tr').forEach((row) => {
             const rowIndex = parseInt(row.dataset.songIndex);
@@ -38,6 +39,7 @@ export default class extends Controller {
         
               // Update the song title
               document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
+              document.title = this.songTitle[this.currentIndex];
         
               // Play the song
               player.play();
@@ -71,6 +73,7 @@ export default class extends Controller {
             };
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
+            document.title = this.songTitle[this.currentIndex];
             //play the song
             player.play();
         })
@@ -102,6 +105,7 @@ export default class extends Controller {
             }
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
+            document.title = this.songTitle[this.currentIndex];
             //play the song
             player.play();
         })
@@ -131,6 +135,7 @@ export default class extends Controller {
             }
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
+            document.title = this.songTitle[this.currentIndex];
             //play the song
             player.play();
         })

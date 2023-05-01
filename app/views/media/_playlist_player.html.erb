@@ -1,24 +1,29 @@
-<div data-controller="playlist" data-playlisturls='<%= @playlisturls.to_json %>' data-playlistnames='<%= @playlistnames.to_json %>'style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+<div data-controller="playlist" data-playlisturls='<%= @playlisturls.to_json %>' data-playlistnames='<%= @playlistnames.to_json %>'>
+  <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh;">
+    <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+      <p id="songTitle"><%= @playlistnames.first %></p>
+    </div>
     <div class="plyr__audio-embed" id="playlistContainer">
-        <p id="songTitle"><%= @playlistnames.first%></p>
-        <%= audio_tag @playlisturls.first, id: "playlist_player", class: "plyr__audio-embed__iframe" %>
+      <%= audio_tag @playlisturls.first, id: "playlist_player", class: "plyr__audio-embed__iframe" %>
+      <div>
         <button type="button" id="prev-button"> prev </button>
         <button type="button" id="next-button"> next </button>
-        <table>
-            <thead>
-                <tr>
-                    <th>Shuffled playlist</th>
-                </tr>
-            </thead>
-            <tbody>
-                <% @songs.each_with_index do |song, index| %>
-                    <tr data-song-index="<%= index %>">
-                        <td><%= song.name %></td>
-                    </tr>
-                <% end %>
-            </tbody>
-        </table>
+      </div>
     </div>
-
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Shuffled playlist</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @songs.each_with_index do |song, index| %>
+        <tr data-song-index="<%= index %>">
+          <td><%= song.name_clean %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </div>
 <%= puts "playlist_urls: #{@playlisturls.inspect}" %>

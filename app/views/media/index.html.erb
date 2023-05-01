@@ -10,6 +10,11 @@
 <%= link_to "Playlist", playlist_path, target: '_blank', class: "btn btn-primary" %>
 <%= link_to "Private Folder", "/private/media", target: '_blank', class: "btn btn-primary" %>
 
+<% if @famiglia %>
+    <%= link_to "Gruppo Famiglia", "/famiglia", target: '_blank', class: "btn btn-primary" %>
+<% end %>
+
+
 
 <%if @mediums.any?%>
     <table class="media-table">

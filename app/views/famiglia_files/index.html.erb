@@ -1,0 +1,65 @@
+<% if user_signed_in? %>
+    <%= form_for :logout, url: destroy_user_session_path, method: :delete do |f| %>
+        <%= f.submit "Logout" %>
+    <% end %>
+<% end %>
+<%= form_for @famiglia_file, url: famiglia_create_path, html: { multipart: true } do |f| %>
+  <%= f.file_field :file, multiple: true %>
+  <%= f.submit "Upload" %>
+<% end %>
+<%= link_to "Playlist", famiglia_playlist_path, target: '_blank', class: "btn btn-primary" %>
+<%= link_to "Private Folder", "/private/media", target: '_blank', class: "btn btn-primary" %>
+
+<%if @famiglia_files.any?%>
+    <table class="media-table">
+        <thead>
+            <tr>
+                <% @famiglia_files.keys.each do |file_type| %>
+                    <th><%= file_type %></th>
+                <% end %>
+            </tr>
+        </thead>
+        <tbody>
+            <% max_rows = @famiglia_files.values.map(&:size).max %>
+            <% max_rows.times do |row_index| %>
+                <tr>
+                    <% @famiglia_files.keys.each do |file_type| %>
+                        <% file = @famiglia_files[file_type][row_index] %>
+                    <td>
+                        <% if file %>
+                            <% if file_type == 'song' || file_type == 'movie' || file_type =='image' %>
+                                <%= link_to file.name_clean, "famiglia/stream/#{file.id}", target: '_blank' %>
+                            <% else %>
+                                <%= link_to file.name_clean, download_famiglia_medium_path(file) %>
+                            <% end %>
+                        <% end %>
+                    </td>
+                    <% end %>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+<%end%>
+
+
+
+
+<style>
+  .media-table {
+    border-collapse: collapse;
+    margin: 20px;
+    width: 100%;
+  }
+
+  .media-table th, .media-table td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .media-table th {
+    background-color: #E0E0E0;
+    font-weight: bold;
+  }
+</style>

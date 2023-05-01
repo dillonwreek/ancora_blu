@@ -1,19 +1,31 @@
 Rails.application.routes.draw do
     devise_for :users
     resources :media, only: [:new, :create, :index]
+
+    #Main routes
     get '/uploads/*path', to: 'errors#direct_access', via: :all
     get '/upload', to: 'media#index'
     post '/media/create', to: 'media#create'
     get '/stream/:id', to: 'media#stream_page'
     get '/media/:id/stream', to: 'media#stream_file', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download_medium', as: 'download_medium'
-    get 'private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
+    get '/playlist', to: 'media#playlist'
+
+    #Private routes
+    get '/private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
     get '/private/media', to: 'private_files#index'
     post '/private/media/create', to: 'private_files#create'
     get '/private/encrypted/stream/:id', to: 'private_files#stream_page'
     get '/private/encrypted/media/:id/stream', to: 'private_files#stream_file', as: 'stream_private_medium'
-    get '/playlist', to: 'media#playlist'
     get '/private/playlist', to: 'private_files#playlist'
+
+    #Famiglia routes
+    get '/famiglia', to: 'famiglia_files#index'
+    post '/famiglia/create', to: 'famiglia_files#create'
+    get '/famiglia/stream/:id', to: 'famiglia_files#stream_page'
+    get '/famiglia/:id/stream', to: 'famiglia_files#stream_file', as: 'stream_famiglia_medium'
+    get '/famiglia/:id/download', to: 'famiglia_files#download_medium', as: 'download_famiglia_medium'
+    get '/famiglia/playlist', to: 'famiglia_files#playlist'
     get '/', to: 'application#template'
     
     namespace :api do

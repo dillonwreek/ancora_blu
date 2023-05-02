@@ -4,4 +4,6 @@
     <%= render partial: 'private_files/audio_player', locals: { streammable_file: @streammable_file } %>
 <% elsif @streammable_file.extension == "mp4" %>
     <%= render partial: 'private_files/movie_player', locals: { streammable_file: @streammable_file } %>
+<%else%>
+    <%= image_tag stream_medium_url(@medium) %>
 <% end %>

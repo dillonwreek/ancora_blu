@@ -61,7 +61,7 @@ class FamigliaFilesController < ApplicationController
     end
     
     def require_allowed_email
-        unless ["dillonwreek@gmail.com", "emanuela.lai1998@libero.it", "salvatore.cracchiolo@alice.it"].include?(current_user.email)
+      unless ["dillonwreek@gmail.com", "emanuela.lai1998@libero.it", "salvatore.cracchiolo@alice.it","martinacracchiolo@gmail.com"].include?(current_user.email)
             redirect_back(fallback_location: '/', alert: "Mi dispiace, non fai parte della famiglia")
         end
     end

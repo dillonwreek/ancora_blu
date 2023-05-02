@@ -73,7 +73,7 @@ class PrivateFilesController < ApplicationController
 
     def playlist
         owned_files=get_file_list
-        @songs=owned_files.where(file_type:"song")
+        @songs=owned_files.where(file_type:"song").shuffle
         @playlisturls = @songs.map { |medium| stream_private_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end
@@ -86,7 +86,7 @@ class PrivateFilesController < ApplicationController
     end
 
     def require_allowed_email
-        unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com"].include?(current_user.email)
+      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it"].include?(current_user.email)
               redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
         end
     end

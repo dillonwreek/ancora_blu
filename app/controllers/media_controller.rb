@@ -26,11 +26,14 @@ class MediaController < ApplicationController
     end
     #stream a medium
     def stream_page
-        @medium = Medium.find(params[:id])
+        @medium = Medium.find_by(id: params[:id])
+        if @medium.blank?
+            redirect_to "/media", notice: "File not found"
+        end
     end
 
     def stream_file
-        @medium = Medium.find(params[:id])
+        @medium = Medium.find_by(params[:id])
         range_header = request.headers['Range']
       
         if range_header
@@ -57,8 +60,12 @@ class MediaController < ApplicationController
 
     #download a medium
     def download_medium
-        medium = Medium.find(params[:id])
+        medium = Medium.find_by(params[:id])
+        if medium.blank?
+            redirect_to "/media", notice: "File not found"
+        else
         send_file medium.file.path, disposition: 'attachment'
+        end
     end
 
     private

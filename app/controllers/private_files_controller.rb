@@ -28,20 +28,22 @@ class PrivateFilesController < ApplicationController
 
     #stream a private_file
     def stream_page
-        
-        @private_file = PrivateFile.find(params[:id])
-        owner=@private_file.owner
-        req_user=current_user.email
-        if owner!=req_user
-            redirect_to "/private/media", notice: "You are not the owner of this file"
+        @private_file = PrivateFile.find_by(id: params[:id])
+        if private_file.blank?
+            redirect_to "/private/media", notice: "File not found"
         else
+            owner=@private_file.owner
+            req_user=current_user.email
+            if owner!=req_user
+                redirect_to "/private/media", notice: "You are not the owner of this file"
+            else
             @streammable_file = @private_file
         end
     end
     
     def stream_file
         @owned_files=get_file_list
-        @streammable_file = @owned_files.find(params[:id])
+        @streammable_file = @owned_files.find_by(id: params[:id])
 
         range_header = request.headers['Range']
 
@@ -61,21 +63,28 @@ class PrivateFilesController < ApplicationController
     end
     
     def download_medium
-        medium = PrivateFile.find(params[:id])
-        owner=medium.owner
-        req_user=current_user.email
-        if owner!=req_user
-            redirect_to "/private/media", notice: "You are not the owner of this file"
+        medium = PrivateFile.find_by(id: params[:id])
+        if medium.blank?
+            redirect_to "/private/media", notice: "File not found"
         else
-        send_file medium.file.path, disposition: 'attachment'
+            owner=medium.owner
+            req_user=current_user.email
+            if owner!=req_user
+                redirect_to "/private/media", notice: "You are not the owner of this file"
+            else
+            send_file medium.file.path, disposition: 'attachment'
         end
     end
 
     def playlist
         owned_files=get_file_list
-        @songs=owned_files.where(file_type:"song").shuffle
-        @playlisturls = @songs.map { |medium| stream_private_medium_url(medium) }
-        @playlistnames = @songs.map { |medium| medium.name_clean }
+        if owned_files.blank?
+            redirect_to "/private/media", notice: "Playlist doesn't have any songs"
+        else
+            @songs=owned_files.where(file_type:"song").shuffle
+            @playlisturls = @songs.map { |medium| stream_private_medium_url(medium) }
+            @playlistnames = @songs.map { |medium| medium.name_clean }
+        end
     end
 
 

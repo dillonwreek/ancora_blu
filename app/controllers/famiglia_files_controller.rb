@@ -19,7 +19,10 @@ class FamigliaFilesController < ApplicationController
     end
 
     def stream_page
-        @famiglia_file = FamigliaFile.find(params[:id])
+        @famiglia_file = FamigliaFile.find_by(id: params[:id])
+        if @famiglia_file.blank?
+            redirect_to "/famiglia", notice: "File not found"
+        end
     end
 
     def stream_file
@@ -48,9 +51,13 @@ class FamigliaFilesController < ApplicationController
     end
 
     def download_medium
-        famiglia_file = FamigliaFile.find(params[:id])
-        send_file famiglia_file.file.path, disposition: 'attachment'
-    end
+        famiglia_file = FamigliaFile.find_by(id: params[:id])
+        if famiglia_file.blank?
+            redirect_to "/famiglia", notice: "File not found"
+        else
+            send_file famiglia_file.file.path, disposition: 'attachment'
+        end
+     end
 
 
 

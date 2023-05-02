@@ -29,7 +29,7 @@ class PrivateFilesController < ApplicationController
     #stream a private_file
     def stream_page
         @private_file = PrivateFile.find_by(id: params[:id])
-        if private_file.blank?
+        if @private_file.blank?
             redirect_to "/private/media", notice: "File not found"
         else
             owner=@private_file.owner
@@ -37,13 +37,14 @@ class PrivateFilesController < ApplicationController
             if owner!=req_user
                 redirect_to "/private/media", notice: "You are not the owner of this file"
             else
-            @streammable_file = @private_file
+                @streammable_file = @private_file
+            end
         end
     end
     
     def stream_file
         @owned_files=get_file_list
-        @streammable_file = @owned_files.find_by(id: params[:id])
+        @streammable_file = @owned_files.find(params[:id])
 
         range_header = request.headers['Range']
 
@@ -72,7 +73,8 @@ class PrivateFilesController < ApplicationController
             if owner!=req_user
                 redirect_to "/private/media", notice: "You are not the owner of this file"
             else
-            send_file medium.file.path, disposition: 'attachment'
+                send_file medium.file.path, disposition: 'attachment'
+            end
         end
     end
 

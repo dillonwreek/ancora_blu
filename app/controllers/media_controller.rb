@@ -33,7 +33,7 @@ class MediaController < ApplicationController
     end
 
     def stream_file
-        @medium = Medium.find_by(params[:id])
+        @medium = Medium.find_by(id: params[:id])
         range_header = request.headers['Range']
       
         if range_header

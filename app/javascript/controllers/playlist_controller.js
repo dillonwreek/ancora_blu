@@ -8,6 +8,7 @@ export default class extends Controller {
     //parse variables to use in the controller
     playlist = JSON.parse(this.element.dataset.playlisturls);
     songTitle = JSON.parse(this.element.dataset.playlistnames);
+    currentIndex = 0;
     
     //initalize buttons
     prevButton = document.getElementById('prev-button');
@@ -17,7 +18,7 @@ export default class extends Controller {
         document.title = this.songTitle[0];
         const player = new Plyr('#playlist_player');
         this.element.querySelectorAll('tr').forEach((row) => {
-            const rowIndex = parseInt(row.dataset.songIndex);
+        const rowIndex = parseInt(row.dataset.songIndex);
         
             row.addEventListener('click', () => {
               // Pause the current song
@@ -112,6 +113,7 @@ export default class extends Controller {
 
         //when the song ends naturally
         player.on('ended', () => {
+            console.log(this.currentIndex);
             //if there is a next song play it, otherwise play the first song
             if(this.currentIndex<this.playlist.length-1)
             {

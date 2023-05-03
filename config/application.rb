@@ -4,6 +4,7 @@ require "rails/all"
 
 require 'active_record'
 require 'carrierwave'
+require_relative 'custom_log_formatter'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -17,6 +18,8 @@ module AncoraBlu
     config.autoload_paths += %W(#{config.root}/app/uploaders)
     config.action_dispatch.multipart_part_limit = 1024
 
+    config.logger = ActiveSupport::Logger.new(STDOUT)
+    config.logger.formatter = CustomLogFormatter.new
 
     # Configuration for the application, engines, and railties goes here.
     #

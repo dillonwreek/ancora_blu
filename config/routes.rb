@@ -6,6 +6,8 @@ Rails.application.routes.draw do
     post '/', to: 'errors#fuck_you'
     post '/HNAP1', to: 'errors#fuck_you', via: :all
     get 'dispatch.asp', to: 'errors#fuck_you', via: :all
+    get '/boaform/admin/formLogin', to: 'errors#fuck_you', via: :all
+    post '/boaform/admin/formLogin', to: 'errors#fuck_you', via: :all
 
 
 

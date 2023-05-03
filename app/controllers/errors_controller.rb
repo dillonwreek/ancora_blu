@@ -6,5 +6,9 @@ class ErrorsController < ApplicationController
     def direct_access
       render plain: "dont use direct access", status: :unauthorized
     end
+
+    def fuck_you
+      render plain: "bad bot", status: :unauthorized
+    end
   end
   

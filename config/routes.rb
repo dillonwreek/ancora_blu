@@ -2,6 +2,13 @@ Rails.application.routes.draw do
     devise_for :users
     resources :media, only: [:new, :create, :index]
 
+    #bot routes
+    post '/', to: 'errors#fuck_you'
+    post '/HNAP1', to: 'errors#fuck_you', via: :all
+    get 'dispatch.asp', to: 'errors#fuck_you', via: :all
+
+
+
     #Main routes
     get '/', to: 'application#template'
     get '/uploads/*path', to: 'errors#direct_access', via: :all
@@ -47,7 +54,7 @@ Rails.application.routes.draw do
     end
     get '*path', to: 'errors#not_found', via: :all
     post '*path', to: 'errors#not_found', via: :all
-    post '/HNAP1', to: 'errors#not_found', via: :all
+
     
 end
 

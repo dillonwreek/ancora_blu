@@ -11,6 +11,11 @@ class MediaController < ApplicationController
         else
             @famiglia = false
         end
+        if current_user.bisca
+            @bisca = true
+        else
+            @bisca = false
+        end
     end
 
     #create a new medium

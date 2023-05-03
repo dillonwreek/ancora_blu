@@ -5,5 +5,5 @@
 <% elsif @famiglia_file.extension == "mp4" %>
     <%= render partial: 'famiglia_files/movie_player', locals: { famiglia_file: @famiglia_file } %>
 <%else%>
-    <%= image_tag stream_medium_url(@medium) %>
+    <%= image_tag stream_medium_url(@famiglia_file) %>
 <% end %>

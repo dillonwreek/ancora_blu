@@ -1,0 +1,2 @@
+<h3> Number of songs: <%= @playlisturls.size %> </h3>
+<%= render partial: "playlist_player", locals: {playlisturls: @playlisturls, playlistnames: @playlistnames, songs: @songs} %>

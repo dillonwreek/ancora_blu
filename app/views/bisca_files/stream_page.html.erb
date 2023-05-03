@@ -1,0 +1,9 @@
+<h1><%= @bisca_file.name_clean %></h1>  
+
+<% if @bisca_file.extension == "mp3" %>
+    <%= render partial: 'bisca_files/audio_player', locals: { bisca_file: @bisca_file } %>
+<% elsif @bisca_file.extension == "mp4" %>
+    <%= render partial: 'bisca_files/movie_player', locals: { bisca_file: @bisca_file } %>
+<%else%>
+    <%= image_tag stream_medium_url(@bisca_file) %>
+<% end %>

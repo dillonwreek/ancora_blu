@@ -1,6 +1,6 @@
 class FamigliaFilesController < ApplicationController
     before_action :authenticate_user!
-    before_action :require_allowed_email
+    before_action :require_allowed_member
 
     def index
         @famiglia_file = FamigliaFile.new
@@ -67,9 +67,9 @@ class FamigliaFilesController < ApplicationController
         params.require(:famiglia_file).permit(:file)
     end
     
-    def require_allowed_email
-      unless ["dillonwreek@gmail.com", "emanuela.lai1998@libero.it", "salvatore.cracchiolo@alice.it","martinacracchiolo@gmail.com"].include?(current_user.email)
-            redirect_back(fallback_location: '/', alert: "Mi dispiace, non fai parte della famiglia")
+    def require_allowed_member
+        unless current_user.famiglia
+            redirect_back(fallback_location: '/', alert: "Non fai parte della famiglia")
         end
     end
 

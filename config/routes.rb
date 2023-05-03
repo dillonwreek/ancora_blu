@@ -3,6 +3,7 @@ Rails.application.routes.draw do
     resources :media, only: [:new, :create, :index]
 
     #Main routes
+    get '/', to: 'application#template'
     get '/uploads/*path', to: 'errors#direct_access', via: :all
     get '/upload', to: 'media#index'
     post '/media/create', to: 'media#create'
@@ -12,11 +13,11 @@ Rails.application.routes.draw do
     get '/playlist', to: 'media#playlist'
 
     #Private routes
-    get '/private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
     get '/private/media', to: 'private_files#index'
     post '/private/media/create', to: 'private_files#create'
     get '/private/encrypted/stream/:id', to: 'private_files#stream_page'
     get '/private/encrypted/media/:id/stream', to: 'private_files#stream_file', as: 'stream_private_medium'
+    get '/private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
     get '/private/playlist', to: 'private_files#playlist'
 
     #Famiglia routes
@@ -26,7 +27,15 @@ Rails.application.routes.draw do
     get '/famiglia/:id/stream', to: 'famiglia_files#stream_file', as: 'stream_famiglia_medium'
     get '/famiglia/:id/download', to: 'famiglia_files#download_medium', as: 'download_famiglia_medium'
     get '/famiglia/playlist', to: 'famiglia_files#playlist'
-    get '/', to: 'application#template'
+
+    #Bisca routes
+    get '/bisca', to: 'bisca_files#index'
+    post '/bisca/create', to: 'bisca_files#create'
+    get 'bisca/stream/:id', to: 'bisca_files#stream_page'
+    get 'bisca/:id/stream', to: 'bisca_files#stream_file', as: 'stream_bisca_medium'
+    get 'bisca/:id/download', to: 'bisca_files#download_medium', as: 'download_bisca_medium'
+    get '/bisca/playlist', to: 'bisca_files#playlist'
+
     
     namespace :api do
         namespace :v1 do
@@ -37,6 +46,8 @@ Rails.application.routes.draw do
         end
     end
     get '*path', to: 'errors#not_found', via: :all
+    post '*path', to: 'errors#not_found', via: :all
+    post '/HNAP1', to: 'errors#not_found', via: :all
     
 end
 

@@ -1,8 +1,9 @@
 class CustomLogFormatter < ActiveSupport::Logger::SimpleFormatter
     KNOWN_IPS = {
-      '127.0.0.1' => 'localmachine',
-      '2.38.49.70' => 'Dillons house',
-      '151.46.217.97' => 'Dillons mobile'
+        '127.0.0.1' => 'localmachine',
+        '2.38.49.70' => 'Dillons house',
+        '151.46.217.97' => 'Dillons mobile',
+        '2.231.28.41' => 'Luca'
 
     } # Add known IPs here with their associated machine names
   

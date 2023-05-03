@@ -7,6 +7,7 @@ gem 'devise'
 gem 'carrierwave'
 gem 'mini_magick'
 gem 'rest-client'
+gem 'delayed_job_active_record'
 
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"

@@ -17,25 +17,3 @@ Dir.chdir('./tmp/') do
   system(command)
 end
 
-
-url = 'http://rails.ddns.net/api/v1/home/create'
-folder_path = './tmp/'
-token = 'd1039ead05a678df3ee984ad96c60b20'
-
-Dir.foreach(folder_path) do |file_name|
-  next if file_name == '.' || file_name == '..'
-
-  file_path = File.join(folder_path, file_name)
-
-  response = RestClient.post(
-    url,
-    { medium: { file: File.new(file_path, 'rb') } },
-    { 'Authorization' => "Token token=#{token}" }
-  )
-
-  puts "Uploaded #{file_name}: #{response.body}"
-end
-
-Dir.glob('./tmp/*').each { |file| File.delete(file) }
-
-exit 0

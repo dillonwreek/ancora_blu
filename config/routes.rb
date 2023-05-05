@@ -45,6 +45,12 @@ Rails.application.routes.draw do
     get 'bisca/:id/download', to: 'bisca_files#download_medium', as: 'download_bisca_medium'
     get '/bisca/playlist', to: 'bisca_files#playlist'
 
+    #playlist routes
+    get 'my/playlist', to: 'playlists#index'
+    get 'my/playlist/:id', to: 'playlists#show', as: 'playlist_show'
+    post 'my/playlist/create', to: 'playlists#create', as: 'playlist_create'
+    get 'my/playlist/:id/add_media', to: 'playlists#choose_media', as: 'add_media'
+    patch 'my/playlist/:id', to: 'playlists#update', as: 'playlist_update'
     
     namespace :api do
         namespace :v1 do

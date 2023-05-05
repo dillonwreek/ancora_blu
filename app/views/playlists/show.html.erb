@@ -1,0 +1,8 @@
+<h1> <%@playlist.name%> </h1>
+<h3> Number of songs: <%= @playlisturls.size %> </h3>
+<%= link_to 'modify', add_media_path(@playlist) %>
+<%if @playlisturls.any?%>
+    <%= render partial: "playlist_player", locals: {playlisturls: @playlisturls, playlistnames: @playlistnames, songs: @songs} %>
+<%else%>
+    <h1> Please choose songs to add to the playlist </h1>
+<%end%>

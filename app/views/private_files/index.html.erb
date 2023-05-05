@@ -3,28 +3,29 @@
         <%= f.submit "Logout" %>
     <% end %>
 <% end %>
-<%= form_for @private_file, url: private_media_create_path, html: { multipart: true } do |f| %>
+<%= form_for @medium, url: private_media_create_path, html: { multipart: true } do |f| %>
   <%= f.file_field :file, multiple: true %>
   <%= f.submit "Upload" %>
 <% end %>
-<%= link_to "Playlist", private_playlist_path, target: '_blank', class: "btn btn-primary" %> 
+<%= link_to "Playlist from all songs", private_playlist_path, target: '_blank', class: "btn btn-primary" %> 
+<%= link_to "Personal Playlists", '/my/playlist', target: '_blank', class: "btn btn-primary" %> 
 
 
-<%if @private_files.any?%>
+<%if @mediums.any?%>
     <table class="media-table">
         <thead>
             <tr>
-                <% @private_files.keys.each do |file_type| %>
+                <% @mediums.keys.each do |file_type| %>
                     <th><%= file_type %></th>
                 <% end %>
             </tr>
         </thead>
         <tbody>
-            <% max_rows = @private_files.values.map(&:size).max %>
+            <% max_rows = @mediums.values.map(&:size).max %>
             <% max_rows.times do |row_index| %>
                 <tr>
-                    <% @private_files.keys.each do |file_type| %>
-                        <% file = @private_files[file_type][row_index] %>
+                    <% @mediums.keys.each do |file_type| %>
+                        <% file = @mediums[file_type][row_index] %>
                     <td>
                         <% if file %>
                             <% if file_type == 'song' || file_type == 'movie' || file_type =='image' %>

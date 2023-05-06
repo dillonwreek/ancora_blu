@@ -10,17 +10,22 @@ export default class extends Controller {
     songTitle = JSON.parse(this.element.dataset.playlistnames);
     currentIndex = 0;
     
+    
     //initalize buttons
     prevButton = document.getElementById('prev-button');
     nextButton = document.getElementById('next-button');
 
+    rows = this.element.querySelectorAll('tr');
     connect(){
+        this.rows[this.currentIndex+1].style.color = 'green';
         document.title = this.songTitle[0];
         const player = new Plyr('#playlist_player');
         this.element.querySelectorAll('tr').forEach((row) => {
         const rowIndex = parseInt(row.dataset.songIndex);
         
             row.addEventListener('click', () => {
+                this.rows[this.currentIndex+1].style.color = 'black';
+
               // Pause the current song
               player.pause();
         
@@ -41,16 +46,17 @@ export default class extends Controller {
               // Update the song title
               document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
               document.title = this.songTitle[this.currentIndex];
+              row.style.color = 'green';
         
               // Play the song
               player.play();
             });
-          });
+        });
 
         //load next song if button is pressed
         this.nextButton.addEventListener('click', () => {
             player.pause();
-
+            this.rows[this.currentIndex+1].style.color = 'black';
             //if there is a next song play it, otherwise play the first song
             if (this.currentIndex < this.playlist.length - 1)
             {
@@ -75,6 +81,7 @@ export default class extends Controller {
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
             document.title = this.songTitle[this.currentIndex];
+            this.rows[this.currentIndex+1].style.color = 'green';
             //play the song
             player.play();
         })
@@ -83,6 +90,7 @@ export default class extends Controller {
         this.prevButton.addEventListener('click', () => {
             player.pause();
 
+            this.rows[this.currentIndex+1].style.color = 'black';
             //if there is a previous song play it, otherwise play the last song
             if(this.currentIndex>0)
             {
@@ -107,6 +115,7 @@ export default class extends Controller {
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
             document.title = this.songTitle[this.currentIndex];
+            this.rows[this.currentIndex+1].style.color = 'green';
             //play the song
             player.play();
         })
@@ -114,6 +123,7 @@ export default class extends Controller {
         //when the song ends naturally
         player.on('ended', () => {
             console.log(this.currentIndex);
+            this.rows[this.currentIndex+1].style.color = 'black';
             //if there is a next song play it, otherwise play the first song
             if(this.currentIndex<this.playlist.length-1)
             {
@@ -138,6 +148,7 @@ export default class extends Controller {
             //update the song title
             document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
             document.title = this.songTitle[this.currentIndex];
+            this.rows[this.currentIndex+1].style.color = 'green';
             //play the song
             player.play();
         })

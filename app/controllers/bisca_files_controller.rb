@@ -64,6 +64,9 @@ class BiscaFilesController < ApplicationController
     def playlist
         bisca_group=Medium.where(group: "bisca")
         @songs=bisca_group.where(file_type:"song").shuffle
+        if @songs.blank?
+            redirect_to "/bisca", notice: "Playlist can't be empty"
+        end
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end

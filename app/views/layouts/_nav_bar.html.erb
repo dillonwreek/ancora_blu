@@ -1,20 +1,35 @@
 <nav class="navbar">
   <ul>
-    <li><%= link_to "Home", '/' %></li>
-    <li><%= link_to "Public Assets", '/upload' %></li>
-    <li><%= link_to "Public Playlist", '/playlist' %></li>
-    <li><%= link_to "Private Folder", '/private/media' %></li>
-    <li><%= link_to "My Playlists", '/my/playlist' %></li>
+    <li class="<%= 'active' if current_page?('/') %>">
+      <%= link_to "Home", '/' %>
+    </li>
+    <li class="<%= 'active' if current_page?(upload_path) %>">
+      <%= link_to "Public Assets", upload_path %>
+    </li>
+    <li class="<%= 'active' if current_page?(playlist_path) %>">
+      <%= link_to "Public Playlist", playlist_path %>
+    </li>
+    <li class="<%= 'active' if current_page?(private_media_path) %>">
+      <%= link_to "Private Folder", private_media_path %>
+    </li>
+    <li class="<%= 'active' if current_page?(my_playlist_path) %>">
+      <%= link_to "My Playlists", my_playlist_path %>
+    </li>
     <% if user_signed_in? %>
       <% if current_user.bisca %>
-        <li><%= link_to "Bisca", bisca_path %></li>
+        <li class="<%= 'active' if current_page?(bisca_path) %>">
+          <%= link_to "Bisca", bisca_path %>
+        </li>
       <% end %>
       <% if current_user.famiglia %>
-        <li><%= link_to "Famiglia", famiglia_path %></li>
+        <li class="<%= 'active' if current_page?(famiglia_path) %>">
+          <%= link_to "Famiglia", famiglia_path %>
+        </li>
       <% end %>
     <% end %>
-</ul>
+  </ul>
 </nav>
+
 
 <style>
   .navbar {
@@ -33,4 +48,9 @@
     padding: 5px;
     border: 1px solid #000;
   }
+  
+  .active a {
+  color: green;
+}
+
 </style>

@@ -55,6 +55,9 @@ class FamigliaFilesController < ApplicationController
     def playlist
         famiglia_group=Medium.where(group: 'famiglia')
         @songs=famiglia_group.where(file_type:"song").shuffle
+        if @songs.blank?
+            redirect_to "/famiglia", notice: "Playlist can't be empty"
+        end
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end

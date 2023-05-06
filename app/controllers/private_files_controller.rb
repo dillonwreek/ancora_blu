@@ -2,10 +2,23 @@ class PrivateFilesController < ApplicationController
     before_action :authenticate_user!
     before_action :require_allowed_email
 
+    def check_ownership(medium)
+        # Perform your ownership check and set the result to a variable, e.g., 'ownership_passed'
+        if medium.group == "public"
+            ownership_passed = true
+        else
+            if medium.owners.include?(current_user.email)
+                ownership_passed = true
+            else
+                ownership_passed = false
+            end
+        end
+    end
+
     def get_file_list
         @user_email=current_user.email
         private_group=Medium.where(group: "private")
-        @owned_files = private_group.where(owner: @user_email)
+        @owned_files = private_group.where("owners LIKE ?", "%#{@user_email}%")
     end
     #show current user's private files
     def index
@@ -22,7 +35,7 @@ class PrivateFilesController < ApplicationController
             @medium = Medium.new
             @medium.file = file
             @medium.group="private"
-            @medium.owner = current_user.email
+            @medium.owners.append(current_user.email)
             @medium.save
         end
         redirect_to "/private/media", notice: "Files uploaded successfully"
@@ -30,24 +43,21 @@ class PrivateFilesController < ApplicationController
 
     #stream a medium
     def stream_page
-        media=get_file_list
-        @medium = media.find_by(id: params[:id])
+        @medium = Medium.find_by(id: params[:id])
+        if !check_ownership(@medium)
+            redirect_to "/private/media", notice: "Unauthorized" and return
+        end
         if @medium.blank?
             redirect_to "/private/media", notice: "File not found"
-        else
-            owner=@medium.owner
-            req_user=current_user.email
-            if owner!=req_user
-                redirect_to "/private/media", notice: "You are not the owner of this file"
-            else
-                @streammable_file = @medium
-            end
         end
+        @streammable_file = @medium
     end
     
     def stream_file
-        media=get_file_list
-        @streammable_file = media.owned_files.find(params[:id])
+        @streammable_file = Medium.find_by(id: params[:id])
+        if !check_ownership(@streammable_file)
+            redirect_to "/private/media", notice: "Unauthorized" and return
+        end
         if @streammable_file.blank?
             redirect_to "/private/media", notice: "File not found"
         end
@@ -70,18 +80,14 @@ class PrivateFilesController < ApplicationController
     end
     
     def download_medium
-        media=get_file_list
-        medium = media.find_by(id: params[:id])
+        medium = Media.find_by(id: params[:id])
+        if !check_ownership(medium)
+            redirect_to "/private/media", notice: "Unauthorized" and return
+        end
         if medium.blank?
             redirect_to "/private/media", notice: "File not found"
         else
-            owner=medium.owner
-            req_user=current_user.email
-            if owner!=req_user
-                redirect_to "/private/media", notice: "You are not the owner of this file"
-            else
-                send_file medium.file.path, disposition: 'attachment'
-            end
+            send_file medium.file.path, disposition: 'attachment'
         end
     end
 
@@ -104,7 +110,7 @@ class PrivateFilesController < ApplicationController
     end
 
     def require_allowed_email
-      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it"].include?(current_user.email)
+      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it", "dillonwreek909@gmail.com"].include?(current_user.email)
               redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
         end
     end

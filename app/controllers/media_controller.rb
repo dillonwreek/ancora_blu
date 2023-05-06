@@ -2,6 +2,18 @@ class MediaController < ApplicationController
     before_action :authenticate_user!
     before_action :require_allowed_email
 
+    def check_ownership(medium)
+        # Perform your ownership check and set the result to a variable, e.g., 'ownership_passed'
+        if @medium.group == "public"
+            ownership_passed = true
+        else
+            if medium.owners.include?(current_user.email)
+                ownership_passed = true
+            else
+                ownership_passed = false
+            end
+        end
+    end
     #initialize variables to use in the index.html.erb
     def index
         @medium = Medium.new
@@ -17,23 +29,29 @@ class MediaController < ApplicationController
             @medium = Medium.new
             @medium.file = file
             @medium.group="public"
-            @medium.owner = current_user.email
+            @medium.owners.append(current_user.email)
             @medium.save
         end
         redirect_to "/media", notice: "Files uploaded successfully"
     end
     #stream a medium
     def stream_page
-        public_group=Medium.where(group: "public")
-        @medium = public_group.find_by(id: params[:id])
+        @medium = Medium.find_by(id: params[:id])
+        if !check_ownership(@medium)
+            redirect_to "/media", notice: "Unauthorized" and return
+        end
+
         if @medium.blank?
             redirect_to "/media", notice: "File not found"
         end
     end
 
     def stream_file
-        public_group=Medium.where(group: "public")
-        @medium = public_group.find_by(id: params[:id])
+        @medium = Medium.find_by(id: params[:id])
+        if !check_ownership(@medium)
+            redirect_to "/media", notice: "Unauthorized" and return
+        end
+
         if @medium.blank?
             redirect_to "/media", notice: "File not found"
         end
@@ -67,8 +85,10 @@ class MediaController < ApplicationController
 
     #download a medium
     def download_medium
-        public_group=Medium.where(group: "public")
-        medium = public_group.find_by(params[:id])
+        medium = Medium.find_by(params[:id])
+        if !check_ownership(medium)
+            redirect_to "/media", notice: "Unauthorized" and return
+        end
         if medium.blank?
             redirect_to "/media", notice: "File not found"
         else
@@ -85,7 +105,7 @@ class MediaController < ApplicationController
     
     #enabled emails
     def require_allowed_email
-      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it"].include?(current_user.email)
+      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it", "dillonwreek909@gmail.com"].include?(current_user.email)
             redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
         end
     end

@@ -22,7 +22,7 @@ class BiscaFilesController < ApplicationController
             @medium = Medium.new
             @medium.file = file
             @medium.group="bisca"
-            @medium.owner = current_user.email
+            @medium.owner.append(current_user.email)
             @medium.save
         end
         redirect_to "/bisca", notice: "Files uploaded successfully"

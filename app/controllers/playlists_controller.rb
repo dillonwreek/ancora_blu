@@ -24,7 +24,8 @@ class PlaylistsController < ApplicationController
 	def choose_media
 		@playlist = Playlist.find(params[:id])
 		@selected_media_ids = @playlist.media.pluck(:id) || []
-		@media = Medium.where(file_type: 'song').where("group = 'public' OR owner = ?", current_user.email)
+		@media = Medium.where(file_type: 'song').where('"group" = ? OR owners LIKE ?', 'public', "%#{current_user.email}%")
+		
 	end
 
 	def update

@@ -22,34 +22,36 @@ export default class extends Controller {
         const player = new Plyr('#playlist_player');
         this.element.querySelectorAll('tr').forEach((row) => {
         const rowIndex = parseInt(row.dataset.songIndex);
-        
             row.addEventListener('click', () => {
+                if (isNaN(rowIndex)) {
+                    return;
+                }
                 this.rows[this.currentIndex+1].style.color = 'black';
 
               // Pause the current song
-              player.pause();
+                player.pause();
         
               // Set the current index to the clicked row's index
-              this.currentIndex = rowIndex;
+                this.currentIndex = rowIndex;
         
               // Load the song at the clicked row's index
-              player.source = {
-                type: 'audio',
-                sources: [
-                  {
-                    src: this.playlist[this.currentIndex],
-                    type: 'audio/mp3'
-                  }
-                ]
-              };
+                player.source = {
+                    type: 'audio',
+                    sources: [
+                    {
+                        src: this.playlist[this.currentIndex],
+                        type: 'audio/mp3'
+                    }
+                    ]
+                };
         
               // Update the song title
-              document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
-              document.title = this.songTitle[this.currentIndex];
-              row.style.color = 'green';
+                document.getElementById("songTitle").innerHTML = this.songTitle[this.currentIndex];
+                document.title = this.songTitle[this.currentIndex];
+                row.style.color = 'green';
         
               // Play the song
-              player.play();
+                player.play();
             });
         });
 

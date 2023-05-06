@@ -4,47 +4,53 @@ class PrivateFilesController < ApplicationController
 
     def get_file_list
         @user_email=current_user.email
-        @owned_files = PrivateFile.where(owner: @user_email)
+        private_group=Medium.where(group: "private")
+        @owned_files = private_group.where(owner: @user_email)
     end
     #show current user's private files
     def index
-        @private_file=PrivateFile.new
-        @private_files = get_file_list
-        @private_files = @private_files.group_by(&:file_type)
+        @medium=Medium.new
+        @mediums = get_file_list
+        @mediums = @mediums.group_by(&:file_type)
     end
 
-    #create a private_file
+    #create a medium
     def create
-        files = params[:private_file][:file]
+        files = params[:medium][:file]
         files.each do |file|
             next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
-            @private_file = PrivateFile.new
-            @private_file.file = file
-            @private_file.owner = current_user.email
-            @private_file.save
+            @medium = Medium.new
+            @medium.file = file
+            @medium.group="private"
+            @medium.owner = current_user.email
+            @medium.save
         end
         redirect_to "/private/media", notice: "Files uploaded successfully"
     end
 
-    #stream a private_file
+    #stream a medium
     def stream_page
-        @private_file = PrivateFile.find_by(id: params[:id])
-        if @private_file.blank?
+        media=get_file_list
+        @medium = media.find_by(id: params[:id])
+        if @medium.blank?
             redirect_to "/private/media", notice: "File not found"
         else
-            owner=@private_file.owner
+            owner=@medium.owner
             req_user=current_user.email
             if owner!=req_user
                 redirect_to "/private/media", notice: "You are not the owner of this file"
             else
-                @streammable_file = @private_file
+                @streammable_file = @medium
             end
         end
     end
     
     def stream_file
-        @owned_files=get_file_list
-        @streammable_file = @owned_files.find(params[:id])
+        media=get_file_list
+        @streammable_file = media.owned_files.find(params[:id])
+        if @streammable_file.blank?
+            redirect_to "/private/media", notice: "File not found"
+        end
 
         range_header = request.headers['Range']
 
@@ -64,7 +70,8 @@ class PrivateFilesController < ApplicationController
     end
     
     def download_medium
-        medium = PrivateFile.find_by(id: params[:id])
+        media=get_file_list
+        medium = media.find_by(id: params[:id])
         if medium.blank?
             redirect_to "/private/media", notice: "File not found"
         else
@@ -93,7 +100,7 @@ class PrivateFilesController < ApplicationController
     private
 
     def medium_params
-        params.require(:private_file).permit(file: [])
+        params.require(:medium).permit(file: [])
     end
 
     def require_allowed_email

@@ -8,10 +8,6 @@
   <%= f.submit "Upload" %>
 <% end %>
 <%= link_to "Playlist", famiglia_playlist_path, target: '_blank', class: "btn btn-primary" %>
-<%= link_to "Private Folder", "/private/media", target: '_blank', class: "btn btn-primary" %>
-<%if @bisca %>
-    <%= link_to "Bisca", "/bisca", target: '_blank', class: "btn btn-primary"%>
-<%end%>
 
 <%if @famiglia_files.any?%>
     <table class="media-table">

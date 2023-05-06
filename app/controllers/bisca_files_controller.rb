@@ -4,8 +4,9 @@ class BiscaFilesController < ApplicationController
 
     #initialize variables to use in the index.html.erb
     def index
-        @bisca_file=BiscaFile.new
-        @bisca_files=BiscaFile.all.group_by(&:file_type)
+        @bisca_file=Medium.new
+        bisca_group=Medium.where(group: "bisca")
+        @bisca_files=bisca_group.all.group_by(&:file_type)
         if current_user.famiglia
             @famiglia = true
         else
@@ -15,19 +16,22 @@ class BiscaFilesController < ApplicationController
     end
 
     def create
-        files = params[:bisca_file][:file]
+        files = params[:medium][:file]
         files.each do |file|
             next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
-            @bisca_file = BiscaFile.new
-            @bisca_file.file = file
-            @bisca_file.save
+            @medium = Medium.new
+            @medium.file = file
+            @medium.group="bisca"
+            @medium.owner = current_user.email
+            @medium.save
         end
         redirect_to "/bisca", notice: "Files uploaded successfully"
     end
 
 
     def stream_page
-        @bisca_file = BiscaFile.find_by(id: params[:id])
+        bisca_group=Medium.where(group: "bisca")
+        @bisca_file = bisca_group.find_by(id: params[:id])
         if @bisca_file.blank?
             redirect_to "/bisca", notice: "File not found"
         end
@@ -35,7 +39,11 @@ class BiscaFilesController < ApplicationController
 
 
     def stream_file
-        @bisca_file = BiscaFile.find_by(id: params[:id])
+        bisca_group=Medium.where(group: "bisca")
+        @bisca_file = bisca_group.find_by(id: params[:id])
+        if @bisca_file.blank?
+            redirect_to "/bisca", notice: "File not found"
+        end
         range_header = request.headers['Range']
         if range_header
             size = File.size(@bisca_file.file.path)
@@ -54,14 +62,19 @@ class BiscaFilesController < ApplicationController
 
 
     def playlist
-        @songs=BiscaFile.where(file_type:"song").shuffle
+        bisca_group=Medium.where(group: "bisca")
+        @songs=bisca_group.where(file_type:"song").shuffle
+        if @songs.blank?
+            redirect_to "/bisca", notice: "Playlist can't be empty"
+        end
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end
 
 
     def download_medium
-        bisca_file = BiscaFile.find_by(id: params[:id])
+        bisca_group=Medium.where(group: "bisca")
+        bisca_file = bisca_group.find_by(id: params[:id])
         if bisca_file.blank?
             redirect_to "/bisca", notice: "File not found"
         else
@@ -73,7 +86,7 @@ class BiscaFilesController < ApplicationController
     private
 
     def medium_params
-        params.require(:bisca_file).permit(:file)
+        params.require(:medium).permit(:file)
     end
 
     def require_allowed_member

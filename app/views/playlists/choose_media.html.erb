@@ -1,0 +1,9 @@
+<%= form_with url: playlist_update_path(@playlist), method: :patch do |f| %>
+  <% @media.each do |medium| %>
+    <div>
+      <%= check_box_tag "selected_media[]", medium.id, @selected_media_ids.include?(medium.id) %>
+      <%= medium.name_clean %>
+    </div>
+  <% end %>
+  <%= f.submit "Update Playlist" %>
+<% end %>

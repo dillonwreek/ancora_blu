@@ -1,6 +1,6 @@
 require "test_helper"
 
-class FamigliaFileTest < ActiveSupport::TestCase
+class PlaylistControllerTest < ActionDispatch::IntegrationTest
   # test "the truth" do
   #   assert true
   # end

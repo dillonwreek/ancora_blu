@@ -4,7 +4,8 @@ class PrivateFilesController < ApplicationController
 
     def get_file_list
         @user_email=current_user.email
-        @owned_files = Medium.where(owner: @user_email)
+        private_group=Medium.where(group: "private")
+        @owned_files = private_group.where(owner: @user_email)
     end
     #show current user's private files
     def index
@@ -20,6 +21,7 @@ class PrivateFilesController < ApplicationController
             next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
             @medium = Medium.new
             @medium.file = file
+            @medium.group="private"
             @medium.owner = current_user.email
             @medium.save
         end
@@ -28,7 +30,8 @@ class PrivateFilesController < ApplicationController
 
     #stream a medium
     def stream_page
-        @medium = Medium.find_by(id: params[:id])
+        media=get_file_list
+        @medium = media.find_by(id: params[:id])
         if @medium.blank?
             redirect_to "/private/media", notice: "File not found"
         else
@@ -43,8 +46,11 @@ class PrivateFilesController < ApplicationController
     end
     
     def stream_file
-        @owned_files=get_file_list
-        @streammable_file = @owned_files.find(params[:id])
+        media=get_file_list
+        @streammable_file = media.owned_files.find(params[:id])
+        if @streammable_file.blank?
+            redirect_to "/private/media", notice: "File not found"
+        end
 
         range_header = request.headers['Range']
 
@@ -64,7 +70,8 @@ class PrivateFilesController < ApplicationController
     end
     
     def download_medium
-        medium = Medium.find_by(id: params[:id])
+        media=get_file_list
+        medium = media.find_by(id: params[:id])
         if medium.blank?
             redirect_to "/private/media", notice: "File not found"
         else

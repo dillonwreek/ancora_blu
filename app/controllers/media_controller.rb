@@ -5,17 +5,8 @@ class MediaController < ApplicationController
     #initialize variables to use in the index.html.erb
     def index
         @medium = Medium.new
-        @mediums = Medium.all.group_by(&:file_type)
-        if current_user.famiglia
-            @famiglia = true
-        else
-            @famiglia = false
-        end
-        if current_user.bisca
-            @bisca = true
-        else
-            @bisca = false
-        end
+        public_group=Medium.where(group: "public")
+        @mediums = public_group.all.group_by(&:file_type)
     end
 
     #create a new medium
@@ -25,20 +16,27 @@ class MediaController < ApplicationController
             next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
             @medium = Medium.new
             @medium.file = file
+            @medium.group="public"
+            @medium.owner = current_user.email
             @medium.save
         end
         redirect_to "/media", notice: "Files uploaded successfully"
     end
     #stream a medium
     def stream_page
-        @medium = Medium.find_by(id: params[:id])
+        public_group=Medium.where(group: "public")
+        @medium = public_group.find_by(id: params[:id])
         if @medium.blank?
             redirect_to "/media", notice: "File not found"
         end
     end
 
     def stream_file
-        @medium = Medium.find_by(id: params[:id])
+        public_group=Medium.where(group: "public")
+        @medium = public_group.find_by(id: params[:id])
+        if @medium.blank?
+            redirect_to "/media", notice: "File not found"
+        end
         range_header = request.headers['Range']
       
         if range_header
@@ -58,14 +56,16 @@ class MediaController < ApplicationController
           
     #Shuffle only the songs mediums in the model and streams them
     def playlist
-        @songs=Medium.where(file_type:"song").shuffle
+        public_group=Medium.where(group: "public")
+        @songs=public_group.where(file_type:"song").shuffle
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end
 
     #download a medium
     def download_medium
-        medium = Medium.find_by(params[:id])
+        public_group=Medium.where(group: "public")
+        medium = public_group.find_by(params[:id])
         if medium.blank?
             redirect_to "/media", notice: "File not found"
         else

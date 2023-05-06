@@ -1,10 +1,36 @@
-<nav>
+<nav class="navbar">
   <ul>
     <li><%= link_to "Home", '/' %></li>
     <li><%= link_to "Public Assets", '/upload' %></li>
     <li><%= link_to "Public Playlist", '/playlist' %></li>
     <li><%= link_to "Private Folder", '/private/media' %></li>
     <li><%= link_to "My Playlists", '/my/playlist' %></li>
-    <li><%= link_to "My Playlists", '/my/playlist' %></li>
+    <% if user_signed_in? %>
+      <% if current_user.bisca %>
+        <li><%= link_to "Bisca", bisca_path %></li>
+      <% end %>
+      <% if current_user.famiglia %>
+        <li><%= link_to "Famiglia", famiglia_path %></li>
+      <% end %>
+    <% end %>
 </ul>
 </nav>
+
+<style>
+  .navbar {
+    display: flex;
+  }
+
+  .navbar ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar li {
+    list-style-type: none;
+    margin: 0 10px;
+    padding: 5px;
+    border: 1px solid #000;
+  }
+</style>

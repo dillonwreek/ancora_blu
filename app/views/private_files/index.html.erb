@@ -7,8 +7,7 @@
   <%= f.file_field :file, multiple: true %>
   <%= f.submit "Upload" %>
 <% end %>
-<%= link_to "Playlist from all songs", private_playlist_path, target: '_blank', class: "btn btn-primary" %> 
-<%= link_to "Personal Playlists", '/my/playlist', target: '_blank', class: "btn btn-primary" %> 
+<%= link_to "Playlist from all private songs", private_playlist_path, target: '_blank', class: "btn btn-primary" %>
 
 
 <%if @mediums.any?%>

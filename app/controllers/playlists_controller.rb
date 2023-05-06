@@ -8,7 +8,7 @@ class PlaylistsController < ApplicationController
 	def create
 		@playlist = current_user.playlists.new(playlist_params)
 		if @playlist.save
-		  redirect_to '/my/playlist'+@playlist.id.to_s, notice: "Playlist created successfully."
+		  redirect_to '/my/playlist', notice: "Playlist created successfully."
 		else
 		  render :index
 		end
@@ -16,7 +16,7 @@ class PlaylistsController < ApplicationController
 
 	def show
 		@playlist = current_user.playlists.find(params[:id])
-		@songs = @playlist.media
+		@songs = @playlist.media.shuffle
 		@playlisturls = @songs.map { |medium| stream_medium_url(medium) }
 		@playlistnames = @songs.map { |medium| medium.name_clean }
 	end	  
@@ -24,7 +24,7 @@ class PlaylistsController < ApplicationController
 	def choose_media
 		@playlist = Playlist.find(params[:id])
 		@selected_media_ids = @playlist.media.pluck(:id) || []
-		@media = Medium.where(file_type: 'song').where("owner = 'public' OR owner = ?", current_user.email)
+		@media = Medium.where(file_type: 'song').where("group = 'public' OR owner = ?", current_user.email)
 	end
 
 	def update

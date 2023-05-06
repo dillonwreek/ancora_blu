@@ -3,30 +3,38 @@ class FamigliaFilesController < ApplicationController
     before_action :require_allowed_member
 
     def index
-        @famiglia_file = FamigliaFile.new
-        @famiglia_files = FamigliaFile.all.group_by(&:file_type)
+        @famiglia_file = Medium.new
+        famiglia_group=Medium.where(group: 'famiglia')
+        @famiglia_files = famiglia_group.group_by(&:file_type)
     end
 
     def create
-        files = params[:famiglia_file][:file]
+        files = params[:medium][:file]
         files.each do |file|
             next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
-            @famiglia_file = FamigliaFile.new
-            @famiglia_file.file = file
-            @famiglia_file.save
+            @medium = Medium.new
+            @medium.file = file
+            @medium.group="famiglia"
+            @medium.owner=current_user.email
+            @medium.save
         end
         redirect_to "/famiglia", notice: "Files uploaded successfully"
     end
 
     def stream_page
-        @famiglia_file = FamigliaFile.find_by(id: params[:id])
+        famiglia_group=Medium.where(group: 'famiglia')
+        @famiglia_file = famiglia_group.find_by(id: params[:id])
         if @famiglia_file.blank?
             redirect_to "/famiglia", notice: "File not found"
         end
     end
 
     def stream_file
-        @famiglia_file = FamigliaFile.find(params[:id])
+        famiglia_group=Medium.where(group: 'famiglia')
+        @famiglia_file = famiglia_group.find(params[:id])
+        if @famiglia_file.blank?
+            redirect_to "/famiglia", notice: "File not found"
+        end
         range_header = request.headers['Range']
 
         if range_header
@@ -45,13 +53,15 @@ class FamigliaFilesController < ApplicationController
     end
 
     def playlist
-        @songs=FamigliaFile.where(file_type:"song").shuffle
+        famiglia_group=Medium.where(group: 'famiglia')
+        @songs=famiglia_group.where(file_type:"song").shuffle
         @playlisturls = @songs.map { |medium| stream_medium_url(medium) }
         @playlistnames = @songs.map { |medium| medium.name_clean }
     end
 
     def download_medium
-        famiglia_file = FamigliaFile.find_by(id: params[:id])
+        famiglia_group=Medium.where(group: 'famiglia')
+        famiglia_file = famiglia_group.find_by(id: params[:id])
         if famiglia_file.blank?
             redirect_to "/famiglia", notice: "File not found"
         else
@@ -64,7 +74,7 @@ class FamigliaFilesController < ApplicationController
     private
 
     def medium_params
-        params.require(:famiglia_file).permit(:file)
+        params.require(:medium).permit(:file)
     end
     
     def require_allowed_member

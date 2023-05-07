@@ -26,7 +26,8 @@ class ApplicationController < ActionController::Base
     private
   
     def log_request_host
-      puts "Request host: #{request.host}"
+        puts "ao"
+        Rails.logger.info("Request host: #{request.host}")
     end
     
 end

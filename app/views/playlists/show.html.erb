@@ -1,6 +1,7 @@
 <h1> <%@playlist.name%> </h1>
 <h3> Number of songs: <%= @playlisturls.size %> </h3>
 <%= link_to 'modify', add_media_path(@playlist) %>
+<%= link_to 'share with an user', choose_users_path(@playlist) %>
 <%if @playlisturls.any?%>
     <%= render partial: "playlist_player", locals: {playlisturls: @playlisturls, playlistnames: @playlistnames, songs: @songs} %>
 <%else%>

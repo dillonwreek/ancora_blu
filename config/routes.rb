@@ -51,6 +51,8 @@ Rails.application.routes.draw do
     post 'my/playlist/create', to: 'playlists#create', as: 'playlist_create'
     get 'my/playlist/:id/add_media', to: 'playlists#choose_media', as: 'add_media'
     patch 'my/playlist/:id', to: 'playlists#update', as: 'playlist_update'
+    get 'my/playlist/:id/choose_users', to: 'playlists#choose_users', as: 'choose_users'
+    patch 'my/playlist/choose_users/:id', to: 'playlists#update_users', as: 'update_users'
     
     namespace :api do
         namespace :v1 do

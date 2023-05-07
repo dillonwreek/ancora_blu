@@ -32,25 +32,30 @@
 
 
 <style>
-  .navbar {
-    display: flex;
-  }
+.navbar {
+  display: flex;
+  width: 99%;
+  margin: 0 0.5%; /* 2.5% margin on the left and right */
+  overflow-x: auto; /* Allow horizontal scrolling */
+  white-space: nowrap; /* Prevent wrapping of items to the next line */
+}
 
-  .navbar ul {
-    display: flex;
-    margin: 0;
-    padding: 0;
-  }
+.navbar ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
 
-  .navbar li {
-    list-style-type: none;
-    margin: 0 10px;
-    padding: 5px;
-    border: 1px solid #000;
-  }
-  
-  .active a {
+.navbar li {
+  list-style-type: none;
+  margin: 0 10px;
+  padding: 5px;
+  border: 1px solid #000;
+}
+
+.active a {
   color: green;
 }
+
 
 </style>

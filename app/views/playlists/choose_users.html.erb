@@ -1,0 +1,11 @@
+<h1><%=@playlist.name%></h1>
+<p>Note that all songs present in the playlist will be shared with the users you pick here <p>
+<%= form_with url: update_users_path(@playlist), method: :patch do |f| %>
+  <% @users.each do |user| %>
+    <div>
+      <%= check_box_tag "selected_users[]", user.id, @selected_users_ids.include?(user.id) %>
+      <%= user.name %>
+    </div>
+  <% end %>
+  <%= f.submit "Share with Selected users" %>
+<% end %>

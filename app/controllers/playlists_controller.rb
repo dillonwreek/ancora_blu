@@ -67,13 +67,15 @@ class PlaylistsController < ApplicationController
 			redirect_to "/private/media", notice: "Unauthorized" and return
 		end
 
-		@users=User.all
+		@dillon=User.first.email
+		@users = User.where.not(email: @playlist.original_poster)
 		@selected_users_ids = []
 		@playlist.owners.each do |user|
 			
 			id=User.find_by(email: user).id
 			@selected_users_ids.append(id)
 		end
+		debugger
 	end
 
 	def update_users
@@ -86,7 +88,7 @@ class PlaylistsController < ApplicationController
 		users_ids = params[:selected_users]&.map(&:to_i) || []
 		users=User.where(id: users_ids)
 
-		@playlist.owners=[]
+		@playlist.owners=[@playlist.original_poster]
 
 		users.each do |user|
 			@playlist.owners.append(user.email)

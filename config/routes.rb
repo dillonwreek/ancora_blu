@@ -28,6 +28,7 @@ Rails.application.routes.draw do
     get '/private/encrypted/media/:id/stream', to: 'private_files#stream_file', as: 'stream_private_medium'
     get '/private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
     get '/private/playlist', to: 'private_files#playlist'
+    get '/shared/media', to: 'private_files#shared_media', as: 'shared_media'
 
     #Famiglia routes
     get '/famiglia', to: 'famiglia_files#index'

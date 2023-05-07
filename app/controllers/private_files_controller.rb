@@ -35,6 +35,7 @@ class PrivateFilesController < ApplicationController
             @medium = Medium.new
             @medium.file = file
             @medium.group="private"
+            @medium.original_poster=current_user.email
             @medium.owners.append(current_user.email)
             @medium.save
         end
@@ -102,7 +103,16 @@ class PrivateFilesController < ApplicationController
         end
     end
 
+    def shared_media
+        private_media=Medium.where(group: "private")
+        not_owned_media=private_media.where("original_poster NOT LIKE ?", current_user.email)
+        @shared_media=not_owned_media.where("owners LIKE ?", "%#{current_user.email}%")
+        @mediums = @shared_media.group_by(&:file_type)
+        debugger
+    end
 
+
+    
     private
 
     def medium_params

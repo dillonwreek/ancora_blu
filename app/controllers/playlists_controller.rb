@@ -17,11 +17,13 @@ class PlaylistsController < ApplicationController
 
 	def create
 		@playlist = current_user.playlists.new(playlist_params)
+		@playlist.original_poster=current_user.email
 		@playlist.owners.append(current_user.email)
 		if @playlist.save
-		  redirect_to '/my/playlist', notice: "Playlist created successfully."
+			@playlists = current_user.playlists
+		  	redirect_to '/my/playlist', notice: "Playlist created successfully." and return
 		else
-		  render :index
+			redirect_to '/my/playlist', notice: "Playlist could not be created. " + @playlist.errors.full_messages.to_sentence and return 
 		end
 	end
 
@@ -67,7 +69,9 @@ class PlaylistsController < ApplicationController
 			redirect_to "/private/media", notice: "Unauthorized" and return
 		end
 
-		@users=User.all
+		all_users=User.all
+		@original_poster = User.where("email = ?", @playlist.original_poster).first
+		@users = all_users.reject { |user| user.id == @original_poster.id }
 		@selected_users_ids = []
 		@playlist.owners.each do |user|
 			

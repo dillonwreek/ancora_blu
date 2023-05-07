@@ -1,0 +1,35 @@
+<% if user_signed_in? %>
+    <%= form_for :logout, url: destroy_user_session_path, method: :delete do |f| %>
+        <%= f.submit "Logout" %>
+    <% end %>
+<% end %>
+<%if @mediums.any?%>
+    <table class="media-table">
+        <thead>
+            <tr>
+                <% @mediums.keys.each do |file_type| %>
+                    <th><%= file_type %></th>
+                <% end %>
+            </tr>
+        </thead>
+        <tbody>
+            <% max_rows = @mediums.values.map(&:size).max %>
+            <% max_rows.times do |row_index| %>
+                <tr>
+                    <% @mediums.keys.each do |file_type| %>
+                        <% file = @mediums[file_type][row_index] %>
+                    <td>
+                        <% if file %>
+                            <% if file_type == 'song' || file_type == 'movie' || file_type =='image' %>
+                                <%= link_to file.name_clean, "encrypted/stream/#{file.id}", target: '_blank' %>
+                            <% else %>
+                                <%= link_to file.name_clean, download_private_medium_path(file) %>
+                            <% end %>
+                        <% end %>
+                    </td>
+                    <% end %>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+<%end%>

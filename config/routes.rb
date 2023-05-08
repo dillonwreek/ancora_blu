@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-    devise_for :users
+    devise_for :users, controllers: { sessions: 'users/sessions' }
     resources :media, only: [:new, :create, :index]
 
     #bot routes

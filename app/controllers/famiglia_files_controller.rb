@@ -15,7 +15,7 @@ class FamigliaFilesController < ApplicationController
             @medium = Medium.new
             @medium.file = file
             @medium.group="famiglia"
-            @medium.owner=current_user.email
+            @medium.owners.append(current_user.email)
             @medium.save
         end
         redirect_to "/famiglia", notice: "Files uploaded successfully"

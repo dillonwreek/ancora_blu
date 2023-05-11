@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
-    devise_for :users
+    devise_for :users, controllers: { sessions: 'users/sessions' }
     resources :media, only: [:new, :create, :index]
+    #resources :shared_medias, only: [:index, :create, :show]
+      
+
 
     #bot routes
     post '/', to: 'errors#fuck_you'
@@ -20,6 +23,7 @@ Rails.application.routes.draw do
     get '/media/:id/stream', to: 'media#stream_file', as: 'stream_medium'
     get '/media/:id/download', to: 'media#download_medium', as: 'download_medium'
     get '/playlist', to: 'media#playlist'
+    get '/shared/media', to: 'private_files#shared_media', as: 'shared_media'
 
     #Private routes
     get '/private/media', to: 'private_files#index'
@@ -27,7 +31,7 @@ Rails.application.routes.draw do
     get '/private/encrypted/stream/:id', to: 'private_files#stream_page'
     get '/private/encrypted/media/:id/stream', to: 'private_files#stream_file', as: 'stream_private_medium'
     get '/private/media/:id/download', to: 'private_files#download_medium', as: 'download_private_medium'
-    get '/private/playlist', to: 'private_files#playlist'
+    get '/private/playlist', to: 'private_files#playlist', as: 'private_playlist'
 
     #Famiglia routes
     get '/famiglia', to: 'famiglia_files#index'
@@ -51,6 +55,11 @@ Rails.application.routes.draw do
     post 'my/playlist/create', to: 'playlists#create', as: 'playlist_create'
     get 'my/playlist/:id/add_media', to: 'playlists#choose_media', as: 'add_media'
     patch 'my/playlist/:id', to: 'playlists#update', as: 'playlist_update'
+    get 'my/playlist/:id/choose_users', to: 'playlists#choose_users', as: 'choose_users'
+    patch 'my/playlist/choose_users/:id', to: 'playlists#update_users', as: 'update_users'
+
+    #shared media routes
+
     
     namespace :api do
         namespace :v1 do

@@ -4,7 +4,7 @@ class MediaController < ApplicationController
 
     def check_ownership(medium)
         # Perform your ownership check and set the result to a variable, e.g., 'ownership_passed'
-        if @medium.group == "public"
+        if medium.group == "public"
             ownership_passed = true
         else
             if medium.owners.include?(current_user.email)
@@ -85,7 +85,7 @@ class MediaController < ApplicationController
 
     #download a medium
     def download_medium
-        medium = Medium.find_by(params[:id])
+        medium = Medium.find(params[:id])
         if !check_ownership(medium)
             redirect_to "/media", notice: "Unauthorized" and return
         end

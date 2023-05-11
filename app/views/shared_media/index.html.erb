@@ -1,0 +1,15 @@
+<div data-controller="shared-media">
+  <%= form_with model: @shared_media, data: { shared_media_target: "form" }, remote: false do |form| %>
+    <% @media.each do |medium| %>
+      <div>
+        <%= check_box_tag 'shared_media[media_ids][]', medium.id %>
+        <%= medium.name %>
+      </div>
+    <% end %>
+    <%= form.submit 'Share' %>
+  <% end %>
+
+  <div id="shared_media_link" class="hidden" data-shared-media-target="link">
+    <%= link_to 'View Shared Media', '', id: 'shared_media_link_anchor', data: { shared_media_target: "linkAnchor" } %>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+  <% @media.each do |medium| %>
+    <div>
+      <%= medium.name_clean %>
+      <p>Size: <%=medium.size%> MB</p>
+    </div>
+  <% end %>
+
+<%= button_to "Download #{@media_size} MB", download_path, method: :post, params: { media: @media } %>

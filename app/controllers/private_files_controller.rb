@@ -1,9 +1,8 @@
 class PrivateFilesController < ApplicationController
     before_action :authenticate_user!
-    before_action :require_allowed_email
 
+    #check if user is owner of the medium
     def check_ownership(medium)
-        # Perform your ownership check and set the result to a variable, e.g., 'ownership_passed'
         if medium.group == "public"
             ownership_passed = true
         else
@@ -15,34 +14,33 @@ class PrivateFilesController < ApplicationController
         end
     end
 
-    def get_file_list
-        @user_email=current_user.email
-        private_group=Medium.where(group: "private")
-        @owned_files = private_group.where("owners LIKE ?", "%#{@user_email}%")
-    end
     #show current user's private files
     def index
         @medium=Medium.new
-        @mediums = get_file_list
+        @mediums = Medium.where(op: current_user.email)
         @mediums = @mediums.group_by(&:file_type)
     end
 
     #create a medium
     def create
+        #grab requested file to be uploaded
         files = params[:medium][:file]
         files.each do |file|
-            next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile)
-            @medium = Medium.new
-            @medium.file = file
-            @medium.group="private"
-            @medium.owners.append(current_user.email)
-            @medium.save
+            next if file.blank? || !file.is_a?(ActionDispatch::Http::UploadedFile) #fixes a bug where the file uploaded creates a nill trash file behind the upload
+            medium = Medium.new
+            medium.file = file
+            medium.op=current_user.email
+            medium.group="private"
+            medium.owners.append(current_user.email)
+            medium.save
         end
         redirect_to "/private/media", notice: "Files uploaded successfully"
     end
 
     #stream a medium
+    #view where the file is streamed
     def stream_page
+        #grab requested file to be streamed and check for ownership
         @medium = Medium.find_by(id: params[:id])
         if !check_ownership(@medium)
             redirect_to "/private/media", notice: "Unauthorized" and return
@@ -52,35 +50,44 @@ class PrivateFilesController < ApplicationController
         end
         @streammable_file = @medium
     end
-    
+
+    #stream method to actually stream a file
     def stream_file
+        #grab requested file to be streamed and check for ownership
         @streammable_file = Medium.find_by(id: params[:id])
         if !check_ownership(@streammable_file)
             redirect_to "/private/media", notice: "Unauthorized" and return
         end
+        #check if file is streamable
         if @streammable_file.blank?
             redirect_to "/private/media", notice: "File not found"
         end
 
+        #grab request for progress bar
         range_header = request.headers['Range']
 
         if range_header
-            size = File.size(@streammable_file.file.path)
+            #grab the range of bytes to be streamed 
+            size=File.size(@streammable_file.file.path)
+            #split the range header into start and finish
             start, finish = range_header.split('=')[1].split('-').map(&:to_i)
             finish = size - 1 if finish.nil?
             length = finish - start + 1
-
+            
+            #generate response
             response.header['Content-Range'] = "bytes #{start}-#{finish}/#{size}"
-            response.header['Accept-Ranges'] = 'bytes'
+            response.header['Accept-Ranges'] = "bytes"
             response.header['Content-Length'] = length.to_s
+            #send progressbar data
             send_data IO.binread(@streammable_file.file.path, length, start), type: 'audio/mp3', disposition: 'inline', status: 206
         else
             send_file @streammable_file.file.path, type: 'audio/mp3', disposition: 'inline'
         end
     end
-    
+
+    #download a medium
     def download_medium
-        medium = Media.find_by(id: params[:id])
+        medium = Medium.find_by(id: params[:id])
         if !check_ownership(medium)
             redirect_to "/private/media", notice: "Unauthorized" and return
         end
@@ -91,28 +98,34 @@ class PrivateFilesController < ApplicationController
         end
     end
 
+    #playlist from private and shared files
     def playlist
-        owned_files=get_file_list
+        #grab all owned files
+        owned_files=Medium.where("owners LIKE ?", "%#{current_user.email}%")
+        #check if the user has any owned files at all (private and shared)
         if owned_files.blank?
-            redirect_to "/private/media", notice: "Playlist doesn't have any songs"
+            redirect_to "/private/media", notice: "Playlist is empty" and return
         else
-            @songs=owned_files.where(file_type:"song").shuffle
+            #grab all songs from owned files and shuffle them
+            @songs = owned_files.where(file_type: "song").shuffle
+            #map the urls and names to a variable to pass to a js controller
             @playlisturls = @songs.map { |medium| stream_private_medium_url(medium) }
             @playlistnames = @songs.map { |medium| medium.name_clean }
         end
     end
 
+    #shared folder with all the files shared with the user
+    def shared_media
+        #grab files in which user is not op
+        not_op=Medium.where.not(op: current_user.email)
+        #grab files shared to the user
+        @mediums=not_op.where("owners LIKE ?", "%#{current_user.email}%")
+        @mediums = @mediums.group_by(&:file_type)
+    end
 
     private
 
     def medium_params
         params.require(:medium).permit(file: [])
     end
-
-    def require_allowed_email
-      unless ["dillonwreek@gmail.com", "dillonbello909@gmail.com", "emanuela.lai1998@libero.it", "siryus@live.it", "paulo.fidalgo.pt@gmail.com", "eleonorabertolibarsotti.98@gmail.com", "miki.deiana@gmail.com","martinacracchiolo@gmail.com", "tklan@tiscali.it", "dillonwreek909@gmail.com"].include?(current_user.email)
-              redirect_back(fallback_location: '/', alert: "You are not authorized to access this page")
-        end
-    end
-
 end

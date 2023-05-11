@@ -1,4 +1,5 @@
 class MediumUploader < CarrierWave::Uploader::Base
+  include ActionView::Helpers::NumberHelper
   # Include RMagick or MiniMagick support:
   # include CarrierWave::RMagick
   # include CarrierWave::MiniMagick
@@ -7,7 +8,7 @@ class MediumUploader < CarrierWave::Uploader::Base
   before :cache, :set_file_name
 
   def set_file_attributes(file)
-    model.size = file.size
+    model.size = number_to_human_size(file.size)
     model.extension = file.extension.downcase
   end
 

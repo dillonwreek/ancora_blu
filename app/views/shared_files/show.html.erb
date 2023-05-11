@@ -1,0 +1,10 @@
+  <h2>Files that you can download<h2>   
+  <% @media.each do |medium| %>
+  <li>
+    <%= link_to medium.name_clean, download_shared_file_path(@shared_file, medium), class: 'btn btn-primary' %>
+    <%= medium.size %> MB
+  </li>
+  <% end %>
+  <h2> Total size: <%=@media_size%>MB</h2> 
+  
+

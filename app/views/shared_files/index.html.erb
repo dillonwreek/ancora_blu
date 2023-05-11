@@ -1,0 +1,51 @@
+<%= form_with model: @shared_file, id: "shared-media-form", local: false, data: { turbo: false } do |f| %>
+  <% @media.each do |medium| %>
+    <%= check_box_tag "media_ids[]", medium.id %>
+    <%= medium.name %>
+  <% end %>
+  <%= f.submit "Share" %>
+<% end %>
+
+<div id="result">
+  <p>Link will show up here</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('shared-media-form');
+  const resultDiv = document.getElementById('result');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: {
+        'X-CSRF-Token': document.getElementsByName('csrf-token')[0].content
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success') {
+        resultDiv.innerHTML = '<a href="' + data.url + '">' + "rails.ddns.net" + data.url + '</a>';
+      } else {
+        resultDiv.innerHTML = 'Error creating shared media.';
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+  });
+});
+</script>
+
+
+<style>
+  .hidden {
+  display: none;
+}
+
+</style>

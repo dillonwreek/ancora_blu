@@ -3,6 +3,7 @@
   <%= f.submit "Upload" %>
 <% end %>
 <%= link_to "Playlist from all private songs", private_playlist_path, target: '_blank', class: "btn btn-primary" %>
+<%= link_to "Create a one-time link to share files of your choosing with guests", shared_files_url, target: '_blank', class: "btn btn-primary"%>
 
 
 <%if @mediums.any?%>

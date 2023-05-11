@@ -1,9 +1,12 @@
 Rails.application.routes.draw do
     devise_for :users, controllers: { sessions: 'users/sessions' }
     resources :media, only: [:new, :create, :index]
-    #resources :shared_medias, only: [:index, :create, :show]
+    resources :shared_files, only: [:index, :create, :show] do
+        member do
+          get :download, as: 'download', path: 'download/:id/:medium_id'
+        end
+      end
       
-
 
     #bot routes
     post '/', to: 'errors#fuck_you'
@@ -60,6 +63,8 @@ Rails.application.routes.draw do
 
     #shared media routes
 
+      
+    
     
     namespace :api do
         namespace :v1 do

@@ -1,7 +1,6 @@
 class ApplicationController < ActionController::Base
     before_action :configure_permitted_parameters, if: :devise_controller?
     protect_from_forgery with: :exception
-    before_action :authenticate_user!
     before_action :log_request_host
     before_action :block_public_ip_hosts
 

@@ -18,6 +18,9 @@ class PlaylistsController < ApplicationController
     #creates a new playlist
     def create
         @playlist = current_user.playlists.new(playlist_params)
+        if @playlist.name.blank?
+            redirect_to '/my/playlist', notice: "Playlist name cannot be blank" + @playlist.errors.full_messages.to_sentence and return
+        end
         #registers who the original poster is, shortened as op for convenience
         @playlist.op=current_user.email
         @playlist.owners.append(current_user.email)

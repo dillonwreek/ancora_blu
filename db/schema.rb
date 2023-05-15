@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_10_143722) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_12_225208) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -89,6 +89,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_10_143722) do
     t.text "owners", default: "--- []\n"
     t.string "op"
     t.index ["user_id"], name: "index_playlists_on_user_id"
+  end
+
+  create_table "shared_links", force: :cascade do |t|
+    t.text "file_ids"
+    t.string "owner"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "op"
   end
 
   create_table "shared_media", force: :cascade do |t|

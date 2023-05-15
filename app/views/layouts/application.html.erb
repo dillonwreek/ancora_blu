@@ -13,8 +13,7 @@
 
   <body>
   <%= render "layouts/nav_bar" %>
+      <%= turbo_frame_tag "modal" %>
     <%= yield %>
-      <p class="notice"><%= notice %></p>
-       <p class="alert"><%= alert %></p>
   </body>
 </html>

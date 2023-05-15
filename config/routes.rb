@@ -1,9 +1,7 @@
 Rails.application.routes.draw do
     devise_for :users, controllers: { sessions: 'users/sessions' }
     resources :media, only: [:new, :create, :index]
-    #resources :shared_medias, only: [:index, :create, :show]
       
-
 
     #bot routes
     post '/', to: 'errors#fuck_you'
@@ -58,8 +56,11 @@ Rails.application.routes.draw do
     get 'my/playlist/:id/choose_users', to: 'playlists#choose_users', as: 'choose_users'
     patch 'my/playlist/choose_users/:id', to: 'playlists#update_users', as: 'update_users'
 
-    #shared media routes
-
+    #shared_links routes
+    get 'shared_links', to: 'shared_links#index', as: 'shared_links'
+    post 'shared_links', to: 'shared_links#create', as: 'shared_links_create'
+    get 'shared_link/:id', to: 'shared_links#show', as: 'shared_link'
+    get 'shared_link/:id/download/:medium_id', to: 'shared_links#download', as: 'shared_link_download'
     
     namespace :api do
         namespace :v1 do

@@ -15,7 +15,7 @@ module AncoraBlu
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
     config.hosts << "rails.ddns.net"
-    config.autoload_paths += %W(#{config.root}/app/uploaders)
+    config.autoload_paths += %W(#{config.root}/app/)
     config.action_dispatch.multipart_part_limit = 1024
 
     config.logger = ActiveSupport::Logger.new(STDOUT)

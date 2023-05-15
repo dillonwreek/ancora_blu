@@ -1,0 +1,16 @@
+<h1>Share your media</h1>
+<% if @shared_link.id.present? %>
+    <div id="shared-link-url" style="display: none;"><%= shared_link_path(@shared_link) if @shared_link.present? %></div>
+<% end %>
+
+
+<%= form_with url: shared_links_create_path, method: :post, data: { turbo_frame: "modal" } do |form| %>
+  <% @media.each do |medium| %>
+    <div>
+      <%= check_box_tag 'file_ids[]', medium.id %>
+      <%= medium.name %>
+    </div>
+  <% end %>
+  <%= submit_tag 'Share' %>
+<% end %>
+
